@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0" xmlns:miniflux="https://miniflux.app/opml">
+    <head>
+        <title>Miniflux</title>
+        <dateCreated>Mon, 21 Dec 2026 13:40:51 UTC</dateCreated>
+    </head>
+    <body>
+        <outline text="Analyses">
+            <outline title="Check Point Research" text="Check Point Research" xmlUrl="https://research.checkpoint.com/feed/" htmlUrl="https://research.checkpoint.com/feed/" miniflux:userAgent="Mozilla/5.0 (X11; Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0" type="rss"></outline>
+            <outline title="CISA Advisories" text="CISA Advisories" xmlUrl="https://www.cisa.gov/cybersecurity-advisories/all.xml" htmlUrl="https://www.cisa.gov/cybersecurity-advisories/all.xml" type="rss"></outline>
+            <outline title="Cisco Talos" text="Cisco Talos" xmlUrl="https://blog.talosintelligence.com/rss/" htmlUrl="https://blog.talosintelligence.com/rss/" type="rss"></outline>
+            <outline title="CrowdStrike" text="CrowdStrike" xmlUrl="https://www.crowdstrike.com/en-us/blog/feed" htmlUrl="https://www.crowdstrike.com/en-us/blog/feed" type="rss"></outline>
+            <outline title="ESET WeLiveSecurity" text="ESET WeLiveSecurity" xmlUrl="https://www.welivesecurity.com/en/rss/feed/" htmlUrl="https://www.welivesecurity.com/en/rss/feed/" type="rss"></outline>
+            <outline title="Google Project Zero" text="Google Project Zero" xmlUrl="https://googleprojectzero.blogspot.com/feeds/posts/default" htmlUrl="https://googleprojectzero.blogspot.com/feeds/posts/default" type="rss"></outline>
+            <outline title="Microsoft Security" text="Microsoft Security" xmlUrl="https://www.microsoft.com/en-us/security/blog/feed/" htmlUrl="https://www.microsoft.com/en-us/security/blog/feed/" type="rss"></outline>
+            <outline title="NCSC UK" text="NCSC UK" xmlUrl="https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml" htmlUrl="https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml" type="rss"></outline>
+            <outline title="Recorded Future" text="Recorded Future" xmlUrl="https://www.recordedfuture.com/feed" htmlUrl="https://www.recordedfuture.com/feed" type="rss"></outline>
+            <outline title="SANS ISC" text="SANS ISC" xmlUrl="https://isc.sans.edu/rssfeed_full.xml" htmlUrl="https://isc.sans.edu/rssfeed_full.xml" type="rss"></outline>
+            <outline title="Securelist" text="Securelist" xmlUrl="https://securelist.com/feed/" htmlUrl="https://securelist.com/feed/" type="rss"></outline>
+            <outline title="The DFIR Report" text="The DFIR Report" xmlUrl="https://thedfirreport.com/feed/" htmlUrl="https://thedfirreport.com/feed/" type="rss"></outline>
+            <outline title="Unit 42" text="Unit 42" xmlUrl="https://unit42.paloaltonetworks.com/feed/" htmlUrl="https://unit42.paloaltonetworks.com/feed/" type="rss"></outline>
+        </outline>
+        <outline text="Cyber EN">
+            <outline title="BleepingComputer" text="BleepingComputer" xmlUrl="https://www.bleepingcomputer.com/feed/" htmlUrl="https://www.bleepingcomputer.com/feed/" type="rss"></outline>
+            <outline title="CyberScoop" text="CyberScoop" xmlUrl="https://cyberscoop.com/feed/" htmlUrl="https://cyberscoop.com/feed/" type="rss"></outline>
+            <outline title="Dark Reading" text="Dark Reading" xmlUrl="https://www.darkreading.com/rss.xml" htmlUrl="https://www.darkreading.com/rss.xml" type="rss"></outline>
+            <outline title="DataBreaches.net" text="DataBreaches.net" xmlUrl="https://databreaches.net/feed/" htmlUrl="https://databreaches.net/feed/" type="rss"></outline>
+            <outline title="Help Net Security" text="Help Net Security" xmlUrl="https://www.helpnetsecurity.com/feed/" htmlUrl="https://www.helpnetsecurity.com/feed/" type="rss"></outline>
+            <outline title="Krebs on Security" text="Krebs on Security" xmlUrl="https://krebsonsecurity.com/feed/" htmlUrl="https://krebsonsecurity.com/feed/" type="rss"></outline>
+            <outline title="Malwarebytes Labs" text="Malwarebytes Labs" xmlUrl="https://www.malwarebytes.com/blog/feed/index.xml" htmlUrl="https://www.malwarebytes.com/blog/feed/index.xml" type="rss"></outline>
+            <outline title="Risky Business News" text="Risky Business News" xmlUrl="https://risky.biz/feeds/risky-business-news/" htmlUrl="https://risky.biz/feeds/risky-business-news/" type="rss"></outline>
+            <outline title="Schneier on Security" text="Schneier on Security" xmlUrl="https://www.schneier.com/feed/atom/" htmlUrl="https://www.schneier.com/feed/atom/" type="rss"></outline>
+            <outline title="SecurityWeek" text="SecurityWeek" xmlUrl="https://www.securityweek.com/feed/" htmlUrl="https://www.securityweek.com/feed/" type="rss"></outline>
+            <outline title="The Hacker News" text="The Hacker News" xmlUrl="https://feeds.feedburner.com/TheHackersNews" htmlUrl="https://feeds.feedburner.com/TheHackersNews" type="rss"></outline>
+            <outline title="The Record" text="The Record" xmlUrl="https://therecord.media/feed" htmlUrl="https://therecord.media/feed" type="rss"></outline>
+        </outline>
+        <outline text="Cyber FR">
+            <outline title="CERT-FR Actualité" text="CERT-FR Actualité" xmlUrl="https://www.cert.ssi.gouv.fr/actualite/feed/" htmlUrl="https://www.cert.ssi.gouv.fr/actualite/feed/" type="rss"></outline>
+            <outline title="CERT-FR Alertes" text="CERT-FR Alertes" xmlUrl="https://www.cert.ssi.gouv.fr/alerte/feed/" htmlUrl="https://www.cert.ssi.gouv.fr/alerte/feed/" type="rss"></outline>
+            <outline title="CERT-FR Avis" text="CERT-FR Avis" xmlUrl="https://www.cert.ssi.gouv.fr/avis/feed/" htmlUrl="https://www.cert.ssi.gouv.fr/avis/feed/" type="rss"></outline>
+            <outline title="CERT-FR CTI" text="CERT-FR CTI" xmlUrl="https://www.cert.ssi.gouv.fr/cti/feed/" htmlUrl="https://www.cert.ssi.gouv.fr/cti/feed/" type="rss"></outline>
+            <outline title="Cybermalveillance" text="Cybermalveillance" xmlUrl="https://www.cybermalveillance.gouv.fr/feed/atom-flux-actualites" htmlUrl="https://www.cybermalveillance.gouv.fr/feed/atom-flux-actualites" type="rss"></outline>
+            <outline title="LeMagIT" text="LeMagIT" xmlUrl="https://www.lemagit.fr/rss/ContentSyndication.xml" htmlUrl="https://www.lemagit.fr/rss/ContentSyndication.xml" type="rss"></outline>
+            <outline title="Zataz" text="Zataz" xmlUrl="https://www.zataz.com/feed/" htmlUrl="https://www.zataz.com/feed/" type="rss"></outline>
+        </outline>
+        <outline text="RaaS">
+            <outline title="arXiv ransomware" text="arXiv ransomware" xmlUrl="https://export.arxiv.org/api/query?search_query=all:ransomware&amp;sortBy=submittedDate&amp;sortOrder=descending&amp;max_results=20" htmlUrl="https://export.arxiv.org/api/query?search_query=all:ransomware&amp;sortBy=submittedDate&amp;sortOrder=descending&amp;max_results=20" type="rss"></outline>
+            <outline title="Chainalysis" text="Chainalysis" xmlUrl="https://www.chainalysis.com/blog/feed/" htmlUrl="https://www.chainalysis.com/blog/feed/" type="rss"></outline>
+            <outline title="GuidePoint (GRIT)" text="GuidePoint (GRIT)" xmlUrl="https://www.guidepointsecurity.com/feed/" htmlUrl="https://www.guidepointsecurity.com/feed/" type="rss"></outline>
+            <outline title="NCA" text="NCA" xmlUrl="https://www.nationalcrimeagency.gov.uk/news?format=feed&amp;type=rss" htmlUrl="https://www.nationalcrimeagency.gov.uk/news?format=feed&amp;type=rss" type="rss"></outline>
+            <outline title="ransomware.live" text="ransomware.live" xmlUrl="https://www.ransomware.live/rss.xml" htmlUrl="https://www.ransomware.live/rss.xml" type="rss"></outline>
+            <outline title="Sophos News" text="Sophos News" xmlUrl="https://feeds.feedburner.com/sophos/dgdY" htmlUrl="https://www.sophos.com/en-us/blog" miniflux:disabled="true" type="rss"></outline>
+        </outline>
+        <outline text="Tech EN">
+            <outline title="APNIC" text="APNIC" xmlUrl="https://blog.apnic.net/feed/" htmlUrl="https://blog.apnic.net" description="Regional Internet Registry for the Asia Pacific" type="rss"></outline>
+            <outline title="Ars Technica" text="Ars Technica" xmlUrl="https://feeds.arstechnica.com/arstechnica/index" htmlUrl="https://feeds.arstechnica.com/arstechnica/index" type="rss"></outline>
+            <outline title="Cloudflare Blog" text="Cloudflare Blog" xmlUrl="https://blog.cloudflare.com/rss/" htmlUrl="https://blog.cloudflare.com/rss/" type="rss"></outline>
+            <outline title="Hacker News 300+" text="Hacker News 300+" xmlUrl="https://hnrss.org/frontpage?points=300" htmlUrl="https://hnrss.org/frontpage?points=300" type="rss"></outline>
+            <outline title="InfoQ" text="InfoQ" xmlUrl="https://feed.infoq.com/" htmlUrl="https://www.infoq.com" description="InfoQ feed" type="rss"></outline>
+            <outline title="Kubernetes" text="Kubernetes" xmlUrl="https://kubernetes.io/feed.xml" htmlUrl="https://kubernetes.io/" description="The Kubernetes blog is used by the project to communicate new features, community reports, and any news that might be relevant to the Kubernetes community." type="rss"></outline>
+            <outline title="Linuxiac" text="Linuxiac" xmlUrl="https://linuxiac.com/feed/" htmlUrl="https://linuxiac.com" description="Latest Linux and Open Source News" type="rss"></outline>
+            <outline title="LWN" text="LWN" xmlUrl="https://lwn.net/headlines/rss" htmlUrl="https://lwn.net/headlines/rss" type="rss"></outline>
+            <outline title="ServeTheHome" text="ServeTheHome" xmlUrl="https://www.servethehome.com/feed/" htmlUrl="https://www.servethehome.com/" description="Server and Workstation Reviews" type="rss"></outline>
+            <outline title="The Register" text="The Register" xmlUrl="https://www.theregister.com/headlines.atom" htmlUrl="https://www.theregister.com/headlines.atom" type="rss"></outline>
+        </outline>
+        <outline text="Tech FR">
+            <outline title="Goodtech" text="Goodtech" xmlUrl="https://goodtech.info/feed/" htmlUrl="https://goodtech.info" description="L&#39;actualité de l&#39;informatique éthique" type="rss"></outline>
+            <outline title="IT-Connect" text="IT-Connect" xmlUrl="https://www.it-connect.fr/actualites/feed/" htmlUrl="https://www.it-connect.fr" type="rss"></outline>
+            <outline title="Journal du hacker" text="Journal du hacker" xmlUrl="https://www.journalduhacker.net/rss" htmlUrl="https://www.journalduhacker.net/rss" type="rss"></outline>
+            <outline title="Korben" text="Korben" xmlUrl="https://korben.info/feed" htmlUrl="https://korben.info/feed" type="rss"></outline>
+            <outline title="Le Monde Informatique" text="Le Monde Informatique" xmlUrl="https://www.lemondeinformatique.fr/flux-rss/thematique/toutes-les-actualites/rss.xml" htmlUrl="https://www.lemondeinformatique.fr/flux-rss/thematique/toutes-les-actualites/rss.xml" type="rss"></outline>
+            <outline title="LinuxFr" text="LinuxFr" xmlUrl="https://linuxfr.org/news.atom" htmlUrl="https://linuxfr.org/news.atom" type="rss"></outline>
+            <outline title="Next" text="Next" xmlUrl="https://next.ink/feed/" htmlUrl="https://next.ink/feed/" type="rss"></outline>
+        </outline>
+    </body>
+</opml>
