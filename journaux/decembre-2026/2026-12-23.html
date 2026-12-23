@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{max-width:720px;margin:2em auto;padding:0 1em;font:17px/1.6 system-ui,sans-serif;color:#222;background:#fafafa}
+h1{font-size:1.6em}h2{margin-top:2em;border-bottom:1px solid #ccc}a{color:#0b5cad}small{color:#666}
+.info{margin-bottom:0}.info+h2{margin-top:.5em}
+@media(prefers-color-scheme:dark){body{background:#1b1b1b;color:#ddd}a{color:#7ab4f5}small{color:#999}}
+#audio{--fg:#222;--bg:#fafafa;--ligne:#bbb;position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin:0;padding:.6em 0;background:var(--bg)}
+#audio button,#audio select{display:inline-flex;align-items:center;gap:.45em;font:inherit;font-size:.9em;line-height:1;color:var(--fg);background:transparent;border:1px solid var(--ligne);border-radius:999px;padding:.6em 1.1em;cursor:pointer;transition:background .15s,color .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+#audio select{appearance:none;-webkit-appearance:none;padding-right:1.1em;text-align:center}
+#audio button:hover,#audio select:hover{border-color:var(--fg)}
+#audio button:active{background:var(--fg);color:var(--bg)}
+#audio button:focus-visible,#audio select:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+#audio-lire{min-width:7.5em;justify-content:center}
+@media(prefers-color-scheme:dark){#audio{--fg:#ddd;--bg:#1b1b1b;--ligne:#555}}
+</style>
+<title>Journal du mercredi 23 décembre 2026</title>
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml"></head><body>
+<p><small><a href="../decembre-2026/2026-12-22.html">← journal précédent</a></small></p>
+<h1>Journal du mercredi 23 décembre 2026</h1>
+<p id="audio"><button id="audio-lire" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span>Lire</span></button><button id="audio-stop" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1" fill="currentColor"/></svg><span>Stop</span></button><select id="audio-vitesse" aria-label="Vitesse de lecture"><option value="1">1x</option><option value="1.25">1,25x</option><option value="1.5">1,5x</option><option value="1.75">1,75x</option></select><small id="audio-msg" role="status"></small></p>
+<!--corps-->
+<p class="info"><em>259 articles collectés, 259 triés par Haiku, 12 retenus (les plus pertinents et intéressants), environ 12 min de lecture<br>Pour accéder aux anciens journaux ou au flux RSS, vous pouvez trouver ça sur <a href="https://github.com/Claipousse/veille" target="_blank" rel="noopener">github</a> :)</em></p>
+<h2>💻 Tech</h2>
+<ul><li><strong>Washington durcit le contrôle des puces d&#x27;IA à l&#x27;export, et la trêve avec Pékin vacille</strong> : Lundi 21 décembre, la Chambre des représentants américaine a voté à l&#x27;unanimité, par 331 voix contre 0, un paquet de lois sur le contrôle des exportations de puces d&#x27;IA, après le Sénat. Le texte doit encore être signé par Donald Trump, et il menace la trêve commerciale conclue avec la Chine, qui expire le 10 janvier.<br>Une licence américaine deviendra obligatoire pour livrer les puces les plus avancées à des entités situées dans des pays jugés préoccupants, dont la Chine, la Russie, l&#x27;Iran et la Corée du Nord, selon LeMagIT. Les puces américaines devraient aussi embarquer des traceurs, des mouchards capables de couper le calcul en cas d&#x27;infraction. Le Match Act obligerait enfin des alliés comme les Pays-Bas, où ASML, le fabricant de machines de lithographie, est installé, à aligner leurs contrôles sur ceux de Washington. Pékin a promis des contre-mesures, tandis que The Register juge le texte plus symbolique que contraignant. <small>(<a href="https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/" target="_blank" rel="noopener">Ars Technica</a>, <a href="https://www.lemagit.fr/actualites/366656193/Controle-de-lIA-les-USA-adoptent-une-loi-a-la-severite-inedite" target="_blank" rel="noopener">LeMagIT</a>, <a href="https://www.theregister.com/public-sector/2026/12/22/congressional-christmas-crackdown-on-chinese-chip-sales-may-as-well-have-been-an-empty-box/5318211" target="_blank" rel="noopener">The Register</a>, <a href="https://next.ink/275197/les-us-adoptent-la-loi-sur-le-controle-des-puces-a-lexport-leurope-et-asml-grincent-des-dents/" target="_blank" rel="noopener">Next</a>)</small></li><li><strong>Anthropic automatise une partie de la relecture de code et réduit les retours arrière</strong> : Anthropic a expliqué comment son équipe d&#x27;ingénierie a revu la relecture de code. Le nombre de demandes de fusion (pull requests, des propositions de modifications soumises avant intégration) doublait environ tous les 45 jours sur Claude Code, son outil de programmation en ligne de commande, et sur les applications Claude. Entre juin et novembre 2026, les changements fusionnés par semaine sont passés de 3 099 à 38 876, et les relectures humaines sont devenues le goulot d&#x27;étranglement.<br>La réponse, Claude Approvals, en bêta, est un moteur de règles déterministe : pour une même situation, il donne toujours le même verdict. Il classe le type de modification plutôt que de marquer un fichier entier comme sensible, et si les corrections suivantes restent dans le périmètre d&#x27;un commentaire déjà approuvé, la fusion se fait sans nouvelle relecture. Les domaines à risque, comme la facturation, les données utilisateurs ou l&#x27;authentification, restent contrôlés par un humain. Entre juin et octobre, les retours arrière sont passés de 4,9 à 1,6 pour 1 000 changements fusionnés. <small>(<a href="https://www.infoq.com/news/2026/12/ai-code-review/" target="_blank" rel="noopener">InfoQ</a>)</small></li><li><strong>WhatsApp commence à chiffrer les messages avec une protection post-quantique</strong> : Meta accélère sa migration vers la cryptographie post-quantique, des algorithmes conçus pour résister aux futurs ordinateurs quantiques, avec un objectif de mise en place complète d&#x27;ici fin 2027. Le chiffrement de bout en bout des messages entre deux personnes a commencé sur mobile et sur le web. Les conversations de groupe ne sont pas incluses dans cette première phase, et les autres usages suivent au premier semestre 2027. Aucun réglage n&#x27;est à activer.<br>Techniquement, Meta combine un algorithme classique et un algorithme post-quantique : si l&#x27;un des deux était affaibli, l&#x27;autre protégerait encore les échanges. La motivation est le risque de collecte, des messages interceptés aujourd&#x27;hui, stockés, puis déchiffrés plus tard. Un avis de la NSA, relayé par l&#x27;article, pousse aussi à accélérer. Une icône en forme d&#x27;atome, repérée par le site WABetaInfo, spécialisé dans les versions de test, pourrait signaler un message protégé. En interne, les clés asymétriques sont créées en version hybride par défaut, et un inventaire quotidien recherche RSA et courbes elliptiques. <small>(<a href="https://www.it-connect.fr/whatsapp-chiffrement-post-quantique/" target="_blank" rel="noopener">IT-Connect</a>)</small></li><li><strong>Linux 7.3 devient le premier noyau à support long terme de la série 7</strong> : Mardi 22 décembre, Greg Kroah-Hartman, l&#x27;un des principaux mainteneurs du noyau Linux, a officialisé Linux 7.3 comme noyau LTS (support à long terme) de 2026. C&#x27;est le premier de la série 7 à recevoir ce statut, deux jours seulement après la sortie de Linux 7.4. Publié le 18 octobre 2026, il sera maintenu jusqu&#x27;en octobre 2028, soit deux mois plus tôt que les deux branches LTS précédentes, qui courent jusqu&#x27;en décembre 2028. La décision est inhabituelle, car la dernière version de l&#x27;année était traditionnellement choisie.<br>Kroah-Hartman avait déjà indiqué en novembre qu&#x27;il penchait pour 7.3. Il craignait que des développeurs précipitent des changements dans une version appelée à devenir LTS, ce qui avait posé problème par le passé. Concrètement, une branche LTS reçoit des correctifs de sécurité et de bogues pendant deux ans en général, durée qui peut être prolongée selon l&#x27;intérêt de l&#x27;industrie. Kroah-Hartman et Sasha Levin maintiennent désormais cinq branches LTS actives, dont 6.18, 6.12, 6.6 et 6.1. <small>(<a href="https://linuxiac.com/linux-7-3-officially-confirmed-as-the-2026-lts-kernel/" target="_blank" rel="noopener">Linuxiac</a>)</small></li><li><strong>Chrome 157 affiche du HTML vivant à l&#x27;intérieur d&#x27;un canvas</strong> : Google active par défaut dans Chrome 157, ainsi que dans Chrome Android et Microsoft Edge 157, l&#x27;API HTML-in-Canvas, après environ deux ans d&#x27;expérimentation. Un canvas est une zone de dessin dans une page web. Grâce à cette API, il peut afficher du HTML vivant et interactif dans des scènes 2D, WebGL (3D) ou WebGPU, avec sélection de texte, recherche dans la page et traduction qui continuent de fonctionner. Firefox et Safari ne la proposent pas encore, et Mozilla s&#x27;inquiète des risques d&#x27;empreinte numérique, une manière d&#x27;identifier un navigateur.<br>Le canvas déclare content=&quot;drawable&quot;, puis chaque élément à dessiner reçoit un attribut drawable. En 2D, drawElementImage() dessine l&#x27;élément et synchronise sa géométrie. En WebGL et WebGPU, texElementSubImage2D() et drawElementImageToTexture() jouent ce rôle, avec updateElementGeometry() pour garder alignés la détection des clics et l&#x27;accessibilité. Contrairement à la bibliothèque html2canvas, qui recrée le rendu CSS en JavaScript et produit une image figée, cette API utilise le moteur de rendu du navigateur et peut redessiner chaque image. <small>(<a href="https://www.infoq.com/news/2026/12/chrome-html-in-canvas/" target="_blank" rel="noopener">InfoQ</a>)</small></li><li><strong>Kubernetes 1.38 : les profils seccomp peuvent être tirés d&#x27;un registre d&#x27;images</strong> : Dans Kubernetes 1.38, en alpha, un Pod peut récupérer son profil seccomp depuis un registre OCI, comme il récupère ses images de conteneurs. Seccomp est un filtre qui limite les appels système qu&#x27;un conteneur peut faire au noyau. Jusqu&#x27;ici, le profil devait exister en fichier sur chaque nœud, ce qui imposait de le copier à la main ou d&#x27;utiliser un opérateur dédié. Le profil est désormais versionné et signé avec les images, et il est épinglé par un condensat sha256, sans lequel l&#x27;API refuse la référence.<br>Avant de créer le Pod, le kubelet, l&#x27;agent qui tourne sur chaque nœud, demande au runtime de télécharger le profil avec les mêmes identifiants que pour les images. Le runtime fusionne ensuite ce profil avec un profil de base par intersection : une opération n&#x27;est autorisée que si les deux l&#x27;autorisent, donc le profil ne peut que restreindre. Le mécanisme ne s&#x27;applique pas aux conteneurs privilégiés, et CRI-O le prend en charge depuis la version 1.38, tandis que containerd est en cours d&#x27;intégration. <small>(<a href="https://kubernetes.io/blog/2026/12/22/kubernetes-v1-38-seccomp-profiles-from-oci-registries-alpha/" target="_blank" rel="noopener">Kubernetes</a>)</small></li><li><strong>OUTSCALE, cloud qualifié SecNumCloud, sera référencé sur la marketplace d&#x27;AWS</strong> : Le 14 décembre, OUTSCALE, filiale de Dassault Systèmes, et AWS ont annoncé que les instances qualifiées SecNumCloud d&#x27;OUTSCALE seront proposées sur la marketplace d&#x27;Amazon au premier trimestre 2027. SecNumCloud est la qualification de l&#x27;ANSSI pour les clouds de confiance. Les clients pourront acheter ces services avec leur budget AWS habituel et regrouper la facturation sur leur compte. OUTSCALE, qui a été renouvelé en novembre pour trois ans, précise rester le seul opérateur de ses services qualifiés.<br>La place de marché d&#x27;AWS permet de référencer des offres de fournisseurs tiers. Le contrat lie le client à OUTSCALE, et AWS perçoit une commission sur la transaction, de 3, 15 ou 20 % selon le type d&#x27;offre, ainsi qu&#x27;une commission de 1,5 % sur les renouvellements d&#x27;offres privées. Un avocat de Taylor Wessing juge le risque financier faible, mais il met en garde contre les métadonnées : la taille et la nature des instances révèlent déjà beaucoup sur les projets des entreprises. OUTSCALE affirme que ces métadonnées ne transitent pas entre les deux univers. <small>(<a href="https://www.lemagit.fr/actualites/366656159/En-2027-les-offres-SecNumCloud-du-Francais-OUTSCALE-rejoindront-la-marketplace-de-lamericain-AWS" target="_blank" rel="noopener">LeMagIT</a>)</small></li></ul>
+<h2>🛡️ Cyber</h2>
+<ul><li><strong>Dirty Wrap : une faille du noyau Linux vieille de huit ans donne les droits root</strong> : Le 16 décembre, le chercheur Juan Agustin Niccolini a publié Dirty Wrap, une faille du noyau Linux référencée CVE-2026-145930 (score CVSS de 7,8 sur 10, la gravité notée de 0 à 10). Un utilisateur local sans privilège peut devenir root en quelques secondes, avec un exploit désormais public. Le bug touche Ubuntu 22.04 et 24.04, Debian, RHEL et Amazon Linux, et des conteneurs Docker ont pu être évadés vers l&#x27;hôte. Des fichiers d&#x27;exploitation auraient aussi circulé sur des hébergements mutualisés depuis le 17 décembre.<br>Le noyau gère kTLS, qui permet à une application de confier son chiffrement TLS au noyau. Pour éviter de recopier les données, kTLS pointe directement vers le cache de pages, la copie d&#x27;un fichier gardée en mémoire vive. Or une liste circulaire d&#x27;écriture n&#x27;est pas contrôlée : en enchaînant les bonnes opérations, l&#x27;attaquant écrase en mémoire un fichier qu&#x27;il ne peut pas modifier, comme /bin/su, binaire lancé en root. Rien n&#x27;est écrit sur le disque, et la modification disparaît au redémarrage. Des correctifs existent en amont, mais Ubuntu reste touché sur plusieurs versions. Désactiver kTLS est une solution provisoire, qui peut affecter le réseau. <small>(<a href="https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/" target="_blank" rel="noopener">Ars Technica</a>, <a href="https://www.it-connect.fr/dirty-wrap-cve-2026-145930-faille-linux-root/" target="_blank" rel="noopener">IT-Connect</a>)</small></li><li><strong>Le C4 demande aux entreprises de pouvoir couper leur accès à Internet sans délai</strong> : Dans une note publiée le 21 décembre, le Centre de coordination des crises cyber (C4), qui réunit l&#x27;ANSSI et quatre services de défense, constate une hausse en 2026 des compromissions de masse facilitées par l&#x27;IA agentique. Il cite Artex, Cairn, PentAGI et CyberStrike, des environnements d&#x27;attaque automatisés, normalement utilisés pour les tests d&#x27;intrusion, qui permettent à des non-experts de mener des opérations d&#x27;ampleur. Pour la faille NemesIIS, dans IIS, le serveur web de Microsoft, les premières tentatives d&#x27;exploitation sont survenues treize heures et demie après la publication du correctif.<br>Microsoft a documenté un cas où, sept minutes après une première commande, les attaquants interrogeaient une base d&#x27;abonnés chez un fournisseur d&#x27;accès, puis déposaient des portes dérobées PHP sur trois autres serveurs Linux en treize minutes. Ces plateformes combinent un modèle de raisonnement, des outils offensifs et une mémoire partagée, ce qui leur permet de paralléliser les tâches. Le C4 recommande de retirer d&#x27;Internet les équipements industriels, interfaces d&#x27;administration et bases de données inutilement exposés, de passer par un VPN (réseau privé virtuel) et d&#x27;intégrer ces coupures dans les plans de continuité. <small>(<a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-agentiques-les-entreprises-invitees-a-se-preparer-a-une-deconnexion-d-internet" target="_blank" rel="noopener">Le Monde Informatique</a>, <a href="https://next.ink/275216/les-mesures-elementaires-pour-se-parer-des-cyberattaques-dessaims-dagents-ia/" target="_blank" rel="noopener">Next</a>)</small></li><li><strong>Proxmox VE : une simple console suffit pour devenir root sur l&#x27;hyperviseur</strong> : Le 22 décembre, le chercheur français John Jean, fondateur de Wargan, a publié cinq failles dans Proxmox VE, la plateforme libre de virtualisation, jusqu&#x27;à la version 9.3 incluse. Deux d&#x27;entre elles permettent, depuis la console d&#x27;un conteneur, d&#x27;exécuter des commandes en root sur l&#x27;hyperviseur, le logiciel qui fait tourner les machines virtuelles. L&#x27;attaquant doit seulement disposer d&#x27;un compte avec le privilège VM.Console, même limité à un conteneur, ce qui concerne directement les hébergeurs qui louent des conteneurs à leurs clients.<br>Les consoles noVNC et SPICE lancent un programme, vncterm ou spiceterm, qui tourne en root et fait trop confiance aux données du client. Avec CVE-2026-157312 (score de 9,9 sur 10), une taille de fenêtre démesurée fait déborder un calcul de mémoire, mais l&#x27;attaque exige un shell dans le conteneur. CVE-2026-157866 (score de 9,8) passe par la bibliothèque LibVNCServer et l&#x27;API, sans même ouvrir de session dans le conteneur : lors de 17 essais, l&#x27;attaque a réussi 16 fois dès la première session. Le correctif est dans spiceterm 3.4.3 et vncterm 1.9.3. Proxmox VE 8 n&#x27;est plus pris en charge depuis août 2026. <small>(<a href="https://www.it-connect.fr/proxmox-ve-cve-2026-157312-console-acces-root/" target="_blank" rel="noopener">IT-Connect</a>)</small></li><li><strong>OpenWrt : une faille vieille de 13 ans permet l&#x27;exécution de commandes root sans mot de passe</strong> : La version 25.12.7 d&#x27;OpenWrt, le système libre pour routeurs, corrige une faille critique (score CVSS de 9,8 sur 10) dans uhttpd, le serveur web intégré à LuCI, l&#x27;interface de gestion du routeur. Elle permet à quiconque peut joindre l&#x27;interface web d&#x27;exécuter des commandes en root sans se connecter. Le code concerné date de 2013, et le chercheur a obtenu un accès root sur une seule construction. Avec la configuration par défaut, le pare-feu bloque l&#x27;accès depuis Internet, donc l&#x27;attaquant doit se trouver sur le réseau local ou sur un réseau autorisé.<br>Le point faible est la requête list sur le point d&#x27;accès /ubus, accessible avant la connexion. Une requête qui répète le même chemin fait grossir la réponse jusqu&#x27;à la limite de 16 Mio. Or uhttpd n&#x27;avait pas vérifié l&#x27;échec de l&#x27;ajout d&#x27;une section imbriquée : fermer cette section écrit alors hors du tampon et corrompt la mémoire. Au minimum, l&#x27;attaque fait planter le serveur web. Le correctif ajoute ces contrôles et limite la taille des réponses. En attendant, il faut limiter l&#x27;accès à l&#x27;interface aux postes de confiance, ou désactiver uhttpd et passer par SSH. Changer le mot de passe ne protège pas, car la faille est atteinte avant la connexion. <small>(<a href="https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html" target="_blank" rel="noopener">The Hacker News</a>, <a href="https://www.it-connect.fr/faille-openwrt-uhttpd-acces-root/" target="_blank" rel="noopener">IT-Connect</a>)</small></li><li><strong>PyMilvus : une version piégée publiée pendant environ 30 minutes depuis le pipeline officiel</strong> : Le 22 décembre, la version 3.0.6 de PyMilvus, le kit Python de la base de données vectorielle Milvus, a été diffusée sur PyPI, le dépôt officiel des paquets Python, avant d&#x27;être retirée après environ 30 minutes. Elle contenait un voleur d&#x27;identifiants. La version sûre est la 3.0.5. Selon plusieurs équipes de sécurité, le piège est passé par le pipeline de publication du projet : un commit du compte d&#x27;automatisation sre-ci-robot a ajouté plus de 160 lignes au fichier __init__.py, sous couvert de mise à jour d&#x27;initialisation, et le mécanisme Trusted Publishing a publié le paquet sans jeton stocké.<br>Le code se lance dès que le module est importé. Il cherche des identifiants cloud, des jetons Git, des variables d&#x27;environnement et les clés d&#x27;outils d&#x27;IA comme Claude Code ou Gemini CLI, puis devait les envoyer en HTTP non chiffré vers une adresse externe. Une erreur dans la collecte a fait planter le programme avant l&#x27;envoi, ce qui limite les fuites. Il faut néanmoins vérifier les environnements ayant installé cette version, épingler la version 3.0.5, puis révoquer et renouveler les secrets exposés. Le même jour, SafeDep a aussi signalé des workflows poussés sur Open Interpreter pour extraire 22 secrets de CI. <small>(<a href="https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html" target="_blank" rel="noopener">The Hacker News</a>)</small></li></ul>
+<h2>🎯 Focus RaaS</h2>
+<p>Rien de neuf aujourd'hui.</p>
+<h2>🧠 Le concept du jour</h2>
+<h3>Proxy et reverse proxy</h3>
+<p>Un proxy est un intermédiaire placé entre un client et un serveur distant : le client ne parle plus directement au serveur, il envoie sa requête au proxy, qui la transmet à sa place puis renvoie la réponse. Le cas classique est le proxy d&#x27;entreprise. Un poste demande une page, le proxy la récupère, peut la filtrer, la garder en cache pour les visites suivantes et journaliser qui a demandé quoi. Le site visité ne voit alors que l&#x27;adresse du proxy, pas celle du poste. Le proxy protège donc les clients, et il sert aussi à contrôler les accès sortants.</p>
+<p>Le reverse proxy fait l&#x27;opération inverse : il se place devant les serveurs. Les visiteurs d&#x27;un site arrivent sur lui, souvent en HTTPS sur le port 443, il déchiffre la connexion, applique ses règles, puis transmet la requête à l&#x27;application interne, par exemple un service écoutant sur le port 8080 d&#x27;un réseau privé. Nginx, HAProxy ou Traefik jouent ce rôle. Un même nom de domaine peut ainsi envoyer /api vers un service et le reste vers un autre, tandis que le reverse proxy gère les certificats, limite le débit et masque les adresses réelles des machines. Attention toutefois : s&#x27;il fait confiance aux en-têtes envoyés par le client, comme X-Forwarded-For, un visiteur peut se faire passer pour une autre adresse.</p>
+<!--/corps-->
+<script>
+(function () {
+  var barre = document.getElementById("audio");
+  var synth = window.speechSynthesis;
+  if (!synth || !window.SpeechSynthesisUtterance) {
+    barre.textContent = "Lecture audio non disponible sur ce navigateur";
+    return;
+  }
+  var bLire = document.getElementById("audio-lire");
+  var bStop = document.getElementById("audio-stop");
+  var vitesse = document.getElementById("audio-vitesse");
+  var msg = document.getElementById("audio-msg");
+  var echecs = 0;
+  var ICO = {
+    lire: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>'
+  };
+  function libelle(icone, texte) { bLire.innerHTML = ICO[icone] + "<span>" + texte + "</span>"; }
+  var morceaux = [], i = 0, etat = "stop", courant = null, voix = null, verrou = null;
+
+  // on enlève les émojis et les points médians, la voix les lirait mal
+  function net(t) {
+    return t.replace(/\p{Extended_Pictographic}|\uFE0F/gu, "").replace(/\s*·\s*/g, ", ").replace(/\s+/g, " ").trim();
+  }
+
+  // texte d'un élément sans les <small> (sources, avertissements)
+  function texte(el) {
+    var c = el.cloneNode(true);
+    c.querySelectorAll("small").forEach(function (x) { x.remove(); });
+    c.querySelectorAll("br").forEach(function (b) { b.replaceWith(" "); });
+    return net(c.textContent);
+  }
+
+  // morceaux courts, chrome coupe les longues phrases
+  function decouper(t) {
+    var res = [];
+    t.replace(/([.!?])\s+/g, "$1|").split("|").forEach(function (ph) {
+      while (ph.length > 200) {
+        var k = ph.lastIndexOf(", ", 199) + 1;
+        if (k < 80) {
+          // coupe sur un espace, jamais au milieu d'un nombre comme 1 000
+          k = 200;
+          while (k > 50 && !(ph[k] === " " && !(/\d/.test(ph[k - 1]) && /\d/.test(ph[k + 1])))) k--;
+          if (k <= 50) k = 200;
+        }
+        res.push(ph.slice(0, k));
+        ph = ph.slice(k).trim();
+      }
+      if (ph) res.push(ph);
+    });
+    return res;
+  }
+
+  function ajouter(titre, corps) {
+    if (!/[.!?]$/.test(titre)) titre += ".";
+    morceaux.push(titre);
+    decouper(corps).forEach(function (m) { morceaux.push(m); });
+  }
+
+  // titre + contenu de chaque article, dans l'ordre de la page
+  function collecter() {
+    morceaux = [];
+    document.querySelectorAll("li, h3").forEach(function (el) {
+      if (el.tagName === "LI") {
+        var fort = el.querySelector("strong");
+        if (!fort) return;
+        var titre = net(fort.textContent);
+        var c = el.cloneNode(true);
+        c.querySelector("strong").remove();
+        ajouter(titre, texte(c).replace(/^[:\s]+/, ""));
+      } else {
+        var corps = [], s = el.nextElementSibling;
+        while (s && s.tagName === "P") {
+          corps.push(texte(s));
+          s = s.nextElementSibling;
+        }
+        ajouter(net(el.textContent), corps.join(" ").trim());
+      }
+    });
+  }
+
+  function choisirVoix() {
+    var vs = synth.getVoices().filter(function (v) { return /^fr/i.test(v.lang); });
+    voix = vs.filter(function (v) { return /^fr[-_]FR/i.test(v.lang); })[0] || vs[0] || null;
+  }
+  choisirVoix();
+  synth.addEventListener("voiceschanged", choisirVoix);
+
+  function dire() {
+    if (etat !== "lecture") return;
+    if (i >= morceaux.length) { arreter(); return; }
+    var u = new SpeechSynthesisUtterance(morceaux[i]);
+    u.lang = "fr-FR";
+    if (voix) u.voice = voix;
+    u.rate = parseFloat(vitesse.value);
+    u.onstart = function () { echecs = 0; msg.textContent = ""; };
+    u.onend = function () { if (u === courant) { i++; dire(); } };
+    u.onerror = function (e) {
+      if (u !== courant || e.error === "canceled" || e.error === "interrupted") return;
+      // trois échecs de suite = pas de voix utilisable, on arrête au lieu de défiler en silence
+      echecs++;
+      if (echecs >= 3) {
+        arreter();
+        msg.textContent = "Aucune voix disponible sur ce navigateur";
+        return;
+      }
+      i++; dire();
+    };
+    courant = u;
+    synth.speak(u);
+  }
+
+  // empêche l'écran du téléphone de se verrouiller, sinon la lecture s'arrête
+  function garderEveille() {
+    if (!navigator.wakeLock || verrou) return;
+    navigator.wakeLock.request("screen").then(function (w) {
+      verrou = w;
+      w.addEventListener("release", function () { verrou = null; });
+    }).catch(function () {});
+  }
+  function lacher() {
+    if (verrou) { verrou.release().catch(function () {}); verrou = null; }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && etat === "lecture") garderEveille();
+  });
+
+  function arreter() {
+    echecs = 0;
+    etat = "stop"; i = 0; courant = null;
+    synth.cancel();
+    lacher();
+    libelle("lire", "Lire");
+  }
+
+  bLire.onclick = function () {
+    if (etat === "lecture") {
+      // pause = on coupe, la reprise recommence au morceau en cours
+      etat = "pause"; courant = null;
+      synth.cancel();
+      lacher();
+      libelle("lire", "Reprendre");
+    } else {
+      if (etat === "stop") { collecter(); i = 0; msg.textContent = ""; }
+      etat = "lecture";
+      libelle("pause", "Pause");
+      garderEveille();
+      synth.cancel();
+      dire();
+    }
+  };
+  bStop.onclick = arreter;
+  vitesse.onchange = function () {
+    if (etat === "lecture") { courant = null; synth.cancel(); dire(); }
+  };
+  window.addEventListener("pagehide", function () { synth.cancel(); });
+})();
+</script>
+</body></html>
