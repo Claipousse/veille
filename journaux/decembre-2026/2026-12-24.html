@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{max-width:720px;margin:2em auto;padding:0 1em;font:17px/1.6 system-ui,sans-serif;color:#222;background:#fafafa}
+h1{font-size:1.6em}h2{margin-top:2em;border-bottom:1px solid #ccc}a{color:#0b5cad}small{color:#666}
+.info{margin-bottom:0}.info+h2{margin-top:.5em}
+@media(prefers-color-scheme:dark){body{background:#1b1b1b;color:#ddd}a{color:#7ab4f5}small{color:#999}}
+#audio{--fg:#222;--bg:#fafafa;--ligne:#bbb;position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin:0;padding:.6em 0;background:var(--bg)}
+#audio button,#audio select{display:inline-flex;align-items:center;gap:.45em;font:inherit;font-size:.9em;line-height:1;color:var(--fg);background:transparent;border:1px solid var(--ligne);border-radius:999px;padding:.6em 1.1em;cursor:pointer;transition:background .15s,color .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+#audio select{appearance:none;-webkit-appearance:none;padding-right:1.1em;text-align:center}
+#audio button:hover,#audio select:hover{border-color:var(--fg)}
+#audio button:active{background:var(--fg);color:var(--bg)}
+#audio button:focus-visible,#audio select:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+#audio-lire{min-width:7.5em;justify-content:center}
+@media(prefers-color-scheme:dark){#audio{--fg:#ddd;--bg:#1b1b1b;--ligne:#555}}
+</style>
+<title>Journal du jeudi 24 décembre 2026</title>
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml"></head><body>
+<p><small><a href="../decembre-2026/2026-12-23.html">← journal précédent</a></small></p>
+<h1>Journal du jeudi 24 décembre 2026</h1>
+<p id="audio"><button id="audio-lire" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span>Lire</span></button><button id="audio-stop" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1" fill="currentColor"/></svg><span>Stop</span></button><select id="audio-vitesse" aria-label="Vitesse de lecture"><option value="1">1x</option><option value="1.25">1,25x</option><option value="1.5">1,5x</option><option value="1.75">1,75x</option></select><small id="audio-msg" role="status"></small></p>
+<!--corps-->
+<p class="info"><em>244 articles collectés, 244 triés par Haiku, 12 retenus (les plus pertinents et intéressants), environ 10 min de lecture<br>Pour accéder aux anciens journaux ou au flux RSS, vous pouvez trouver ça sur <a href="https://github.com/Claipousse/veille" target="_blank" rel="noopener">github</a> :)</em></p>
+<h2>💻 Tech</h2>
+<ul><li><strong>Windows 11 dit adieu au démarrage en BIOS Legacy</strong> : Le 12 décembre 2026, Microsoft a annoncé la fin du démarrage en BIOS Legacy, l&#x27;ancien mode de démarrage des PC. La décision vise la prochaine version de Windows 11 et Windows Server 2028. Dès janvier 2027, les testeurs du programme Insider devront disposer d&#x27;une machine en UEFI, le firmware moderne. Les systèmes déjà installés restent patchés, mais la mise à niveau d&#x27;une machine en BIOS Legacy sera bloquée.<br>Le BIOS Legacy ne peut pas assurer le Secure Boot, un mécanisme qui n&#x27;autorise que du code signé à démarrer. Le code nécessaire au démarrage ne sera donc plus livré, et Microsoft ne prend en charge aucun contournement. Sur Hyper-V, une VM de génération 1 ne pourra pas accueillir la prochaine version, et sa génération ne se modifie pas après sa création. Un PC compatible UEFI mais configuré en BIOS Legacy peut être converti avec MBR2GPT sans effacer les données, mais l&#x27;opération est irréversible. <small>(<a href="https://www.it-connect.fr/windows-11-fin-bios-legacy-uefi/" target="_blank" rel="noopener">IT-Connect</a>)</small></li><li><strong>Kubernetes 1.38 : une limite de processus par Pod</strong> : Kubernetes v1.38 ajoute, en phase alpha (expérimentale), la possibilité de fixer une limite de processus pour chaque Pod, l&#x27;unité qui regroupe les conteneurs d&#x27;une application. Jusqu&#x27;ici, une seule limite par nœud, c&#x27;est-à-dire par machine du cluster, s&#x27;appliquait à tous les Pods. Il fallait donc choisir entre brider un code non fiable, comme le bac à sable d&#x27;un agent IA, et laisser respirer les agents de supervision.<br>Un processus qui en lance sans fin, une bombe de fourche (fork bomb), peut épuiser les identifiants de processus du noyau Linux et gêner les voisins. La nouvelle limite s&#x27;applique via cgroup, le mécanisme du noyau qui regroupe les ressources d&#x27;un groupe de processus. Le kubelet, l&#x27;agent qui tourne sur chaque nœud, retient la plus petite valeur entre celle du Pod et celle du nœud, sans jamais la dépasser. La valeur doit rester entre 128 et 16384. <small>(<a href="https://kubernetes.io/blog/2026/12/23/kubernetes-v1-38-per-pod-pid-limits/" target="_blank" rel="noopener">Kubernetes</a>)</small></li><li><strong>Portefeuille d&#x27;identité européen : la France attend 2027</strong> : Le 24 décembre 2026 marque l&#x27;échéance fixée aux États membres de l&#x27;Union européenne pour proposer au moins un portefeuille d&#x27;identité numérique, l&#x27;EUDI Wallet. Ce calendrier découle du règlement eIDAS 2, le texte européen sur l&#x27;identité électronique, adopté en avril 2024. En France, la DINUM (la direction du numérique de l&#x27;État) annonce une disponibilité courant 2027, sans ouverture immédiate pour tous. L&#x27;application devra aussi se connecter à FranceConnect, le dispositif de connexion aux services publics.<br>Le portefeuille stocke des justificatifs signés électroniquement : identité, diplôme, permis, justificatif de domicile. Son principe clé est la divulgation minimale : pour prouver sa majorité, on n&#x27;envoie qu&#x27;une attestation « plus de 18 ans », sans date de naissance. Les justificatifs restent dans l&#x27;application de l&#x27;utilisateur plutôt que dans une base centrale, ce qui limite la circulation de copies de documents sensibles. <small>(<a href="https://www.lemondeinformatique.fr/donnees-ia/identite-numerique-europeenne-le-portefeuille-eudi-attendu-en-france-courant-2027" target="_blank" rel="noopener">Le Monde Informatique</a>)</small></li><li><strong>Aurora Silicon : Linux natif sur les Mac M1 à M6 en bêta</strong> : Aurora Silicon passe en bêta publique. Le projet installe en natif, à côté de macOS en double amorçage, Fedora, Debian, Arch Linux ARM, NixOS, Omarchy (une distribution construite sur Arch Linux) ou une variante Ubuntu, sur les Mac à puce Apple silicon M1 à M6. Il va plus loin qu&#x27;Asahi Linux, le projet communautaire qui ne couvre officiellement que le M3 et les générations antérieures. Aucune machine virtuelle n&#x27;est nécessaire : on maintient le bouton d&#x27;alimentation au démarrage pour choisir son système.<br>Les pilotes graphiques maison, compatibles Vulkan et OpenGL (des interfaces standard pour la 3D), visent aussi les jeux Windows via Steam et Proton, en s&#x27;appuyant sur les fonctions processeur qu&#x27;utilise Rosetta, la couche de traduction d&#x27;Apple. L&#x27;équipe rappelle pourtant qu&#x27;il s&#x27;agit d&#x27;une bêta, avec des bugs possibles et, rarement, un Mac qui démarre mal sous Linux. Sauvegardez vos données et consultez le tableau de validation matériel avant d&#x27;installer. <small>(<a href="https://goodtech.info/aurora-silicon-beta-linux-mac-m1-m6-macbook-neo-windows/" target="_blank" rel="noopener">Goodtech</a>)</small></li><li><strong>Exact : un framework natif multiplateforme pensé pour les agents IA</strong> : Exact est un framework écrit en Rust, créé par l&#x27;équipe d&#x27;Expo, la boîte à outils qui simplifie les applications React Native (une technique pour écrire des applications mobiles en JavaScript). Une seule source permet de viser iOS, Android, macOS, Linux et le web. L&#x27;interface se décrit dans Contract, un langage volontairement limité, sans boucle récursive ni effet caché, pour que le compilateur connaisse toutes les dépendances et ne mette à jour que ce qui a changé.<br>Chaque plateforme reçoit des composants natifs : UIKit sur iOS, AppKit sur macOS, contrôles natifs sur Android, DOM et CSS sur le web. La logique peut être écrite en TypeScript, recommandé pour le quotidien, ou en Rust pour les parties critiques en performance. Un développeur a déjà porté une application avec un agent IA, mais le framework reste en préversion et Linux est encore en cours de développement. <small>(<a href="https://www.infoq.com/news/2026/12/exact-cross-platform-apps/" target="_blank" rel="noopener">InfoQ</a>)</small></li><li><strong>GNU Coreutils 9.13 : des commandes plus rapides et des permissions mieux gérées</strong> : La version 9.13 des Coreutils, la boîte à outils de base présente sur presque toutes les distributions Linux, accélère nettement certaines commandes. wc -m, qui compte les caractères, est jusqu&#x27;à 14 fois plus rapide en ASCII et jusqu&#x27;à 7 fois en UTF-8. cut -c gagne jusqu&#x27;à 10 fois en UTF-8. Plusieurs correctifs de sécurité touchent aussi les permissions.<br>Le point sécurité concerne les ACL POSIX, des listes de droits qui vont au-delà du classique propriétaire et groupe. Désormais, cp et mv effacent les ACL de la destination si la source n&#x27;en a pas : avant, des droits existants pouvaient donner un accès non voulu. Un bug de chmod, où les permissions d&#x27;un lien symbolique pouvaient accorder un accès supplémentaire à la cible, est aussi corrigé. <small>(<a href="https://linuxiac.com/gnu-coreutils-9-13-speeds-up-character-counting-by-up-to-14x/" target="_blank" rel="noopener">Linuxiac</a>)</small></li><li><strong>LiteBox 0.2 : lancer Linux sous Windows sans VM, pas encore</strong> : Microsoft a publié la version 0.2 de LiteBox sur GitHub, son projet open source censé faire tourner des programmes Linux sous Windows sans machine virtuelle. Ce n&#x27;est pas encore un remplaçant de WSL. WSL 2 démarre un vrai noyau Linux dans une petite VM, alors que LiteBox est une « library OS » : il se glisse entre le programme et Windows et répond lui-même aux appels que le programme croit adresser à Linux. La 0.2 n&#x27;est livrée sans aucun exécutable, il faut donc compiler les outils.<br>Le principal manque est fork, l&#x27;appel qui permet à un programme d&#x27;en lancer un autre tout en reprenant la main. Sans lui, un shell échoue dès qu&#x27;il doit exécuter une commande puis continuer, avec « can&#x27;t fork: Function not implemented ». Le réseau n&#x27;est pas encore implémenté sous Windows. Le mot « sandboxing » est trompeur, car le programme Linux partage la mémoire du processus LiteBox. <small>(<a href="https://korben.info/litebox-microsoft-linux-windows.html" target="_blank" rel="noopener">Korben</a>)</small></li></ul>
+<h2>🛡️ Cyber</h2>
+<ul><li><strong>ServiceNow : une faille zero-day exploitée avant son correctif</strong> : ServiceNow, plateforme d&#x27;entreprise qui intègre l&#x27;IA générative et agentique à ses processus, demande à ses clients de corriger en urgence une faille critique de son AI Platform. Référencée CVE-2026-138442, elle était exploitée avant la publication du correctif. La CISA, l&#x27;agence américaine de cybersécurité, l&#x27;a ajoutée à son catalogue KEV (la liste de référence des failles exploitées à traiter en priorité) et a fixé aux administrations fédérales un délai très court, jusqu&#x27;à un vendredi.<br>Il s&#x27;agit d&#x27;une évasion de bac à sable : le sandbox est un espace qui isole les scripts et limite leurs actions. Un attaquant non authentifié peut le contourner et exécuter du code arbitraire sur les instances non corrigées. ServiceNow a déployé le correctif sur ses instances hébergées et l&#x27;a transmis à ses partenaires et aux clients auto-hébergés, qui doivent l&#x27;appliquer eux-mêmes. <small>(<a href="https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/" target="_blank" rel="noopener">BleepingComputer</a>, <a href="https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/" target="_blank" rel="noopener">SecurityWeek</a>)</small></li><li><strong>Cegid coupe deux services bancaires après une cyberattaque</strong> : Cegid, éditeur lyonnais de logiciels de comptabilité et de paie revendiquant 750 000 clients dans 130 pays, a fermé par précaution deux services qui relient les logiciels de ses clients à leurs banques, CRB et CSB. La banque en ligne Qonto, qui s&#x27;adresse aux petites entreprises et aux indépendants, a repéré sur un très petit nombre de comptes des tentatives de test de faible montant passées par ce lien. Cegid a détecté l&#x27;incident le 20 décembre. Environ 22 000 clients de Qonto, soit 3 % de sa base, ne peuvent plus synchroniser leurs transactions. Qonto assure que ses propres systèmes ne sont pas compromis.<br>Qonto ne dit ni si une tentative a réussi, ni quand elles ont eu lieu, pour des raisons de sécurité. La connexion restera coupée jusqu&#x27;à la fin de l&#x27;enquête de Cegid et tant que Qonto n&#x27;aura pas validé ses exigences de sécurité. La Banque de France rappelle que la défaillance d&#x27;un seul fournisseur technologique peut avoir des conséquences importantes. <small>(<a href="https://therecord.media/hackers-test-bank-accounts-after-cyberattack-on-french-accounting-firm" target="_blank" rel="noopener">The Record</a>)</small></li><li><strong>DarkSword : des sites d&#x27;information servent un kit d&#x27;exploitation contre iPhone</strong> : Neuf sites d&#x27;information, dont le quotidien émirati Khaleej Times, ont servi le kit d&#x27;exploitation DarkSword aux iPhone. Les fichiers JavaScript étaient altérés dans les CDN (les réseaux qui distribuent les fichiers des sites), une technique proche de celle de l&#x27;attaque Optimizely, un éditeur de logiciels de tests pour sites. Le Khaleej Times a été affecté du 28 novembre au 10 décembre. Le kit vise iOS 18.7.2 ou antérieur et ne fait rien sur iOS 26 ou plus récent.<br>Le scénario est en plusieurs étapes. Un iframe invisible d&#x27;un pixel redirige le visiteur vers un routeur, qui choisit l&#x27;exploit selon la version d&#x27;iOS. Chrome sur iPhone peut lancer la première étape grâce à WebKit, le moteur de rendu d&#x27;Apple commun aux deux navigateurs, mais l&#x27;évasion du bac à sable ne fonctionne que dans Safari. Les opérateurs revendiquent 96 succès en deux jours, tous via Safari, des chiffres qui n&#x27;ont pas été vérifiés. <small>(<a href="https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html" target="_blank" rel="noopener">The Hacker News</a>)</small></li><li><strong>Ivanti : changer les identifiants volés ne suffit plus</strong> : Le vol d&#x27;identifiants chez Ivanti, dont le service ITSM dans le cloud (la gestion des demandes et incidents informatiques) a été coupé, a des suites. Microsoft indique que les attaquants ont utilisé ces identifiants pour obtenir des jetons d&#x27;application, puis créé leurs propres secrets dans d&#x27;autres applications des mêmes locataires Microsoft, entre le 18 et le 21 décembre. Ivanti attribue l&#x27;attaque à ARTEX, un outil d&#x27;attaque autonome piloté par IA. Remplacer les identifiants d&#x27;origine ne suffit donc pas, car l&#x27;accès passe par des clés ajoutées par l&#x27;attaquant.<br>Microsoft relie des connexions réussies aux identifiants de ces nouveaux secrets, dont certains expirent en décembre 2028. Les attaquants ont aussi cherché dans des boîtes mail des mots comme password ou VPN, puis lu des messages : faire tourner les secrets ne protège pas ce qui a déjà été lu. Il faut conserver les journaux Entra ID (le service d&#x27;identité de Microsoft) dès le 17 décembre et auditer chaque application ajoutée depuis. <small>(<a href="https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html" target="_blank" rel="noopener">The Hacker News</a>)</small></li><li><strong>Omaha et le Kansas touchés par des cyberattaques contre l&#x27;administration</strong> : La ville d&#x27;Omaha, dans le Nebraska, confirme être victime d&#x27;une extorsion par le groupe de rançongiciel INC, qui chiffre les données puis menace de les publier. L&#x27;attaque, apparue le 13 décembre, a coupé les réseaux internet et téléphoniques ainsi que les systèmes de la police. Des données sur les plus de 488 000 habitants ont été volées. Au Kansas, l&#x27;État a déclaré l&#x27;état d&#x27;urgence après une attaque pilotée par IA contre son ministère du Travail, ce qui rend ses allocations chômage indisponibles.<br>INC a revendiqué l&#x27;attaque et menace de publier les données si la rançon n&#x27;est pas payée dans six jours. Le Kansas fait partie des plus de trente États touchés par des attaques contre les systèmes d&#x27;allocations chômage. Les services municipaux restent limités : le 911 fonctionne, mais un autre numéro est prévu pour les appels non urgents. Le Missouri et le Maryland ont aussi déclaré des urgences. <small>(<a href="https://therecord.media/omaha-cyberattack-ransomware-nebraska" target="_blank" rel="noopener">The Record</a>, <a href="https://databreaches.net/2026/12/23/kansas-governor-laura-kelly-issues-disaster-declaration-executive-order-in-response-to-cyberattack/" target="_blank" rel="noopener">DataBreaches.net</a>)</small></li></ul>
+<h2>🎯 Focus RaaS</h2>
+<p>Rien de neuf aujourd'hui.</p>
+<h2>🧠 Le concept du jour</h2>
+<h3>CDN : rapprocher les fichiers de leurs visiteurs</h3>
+<p>Un CDN (Content Delivery Network, ou réseau de diffusion de contenu) est un ensemble de serveurs répartis dans le monde, qui gardent des copies des fichiers d&#x27;un site : images, scripts, feuilles de style, vidéos. Quand vous ouvrez une page, votre navigateur ne télécharge pas tout depuis le serveur d&#x27;origine, mais depuis le serveur du CDN le plus proche. Le gain est double : les pages s&#x27;affichent plus vite, et le serveur d&#x27;origine est moins sollicité. Exemple concret : le logo d&#x27;un site hébergé à Lille est mis en cache sur un serveur à Paris, puis livré à un visiteur de Marseille sans repasser par Lille.</p>
+<p>Le CDN s&#x27;appuie sur le DNS : le nom de la ressource, comme cdn.exemple.fr, pointe vers le serveur le plus adapté au visiteur. Si ce serveur ne possède pas le fichier demandé, il va le chercher sur l&#x27;origine, le conserve pendant la durée définie par ses en-têtes HTTP, puis le renvoie. La connexion reste en HTTPS, sur le port 443. Un CDN peut aussi absorber une partie d&#x27;une attaque par déni de service, car le trafic est réparti. Mais il devient un point de confiance : si un script servi par un CDN est altéré, tous les visiteurs l&#x27;exécutent, un scénario comparable à celui de DarkSword. Pour s&#x27;en protéger, on ajoute un attribut d&#x27;intégrité SRI qui vérifie l&#x27;empreinte du fichier.</p>
+<!--/corps-->
+<script>
+(function () {
+  var barre = document.getElementById("audio");
+  var synth = window.speechSynthesis;
+  if (!synth || !window.SpeechSynthesisUtterance) {
+    barre.textContent = "Lecture audio non disponible sur ce navigateur";
+    return;
+  }
+  var bLire = document.getElementById("audio-lire");
+  var bStop = document.getElementById("audio-stop");
+  var vitesse = document.getElementById("audio-vitesse");
+  var msg = document.getElementById("audio-msg");
+  var echecs = 0;
+  var ICO = {
+    lire: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>'
+  };
+  function libelle(icone, texte) { bLire.innerHTML = ICO[icone] + "<span>" + texte + "</span>"; }
+  var morceaux = [], i = 0, etat = "stop", courant = null, voix = null, verrou = null;
+
+  // on enlève les émojis et les points médians, la voix les lirait mal
+  function net(t) {
+    return t.replace(/\p{Extended_Pictographic}|\uFE0F/gu, "").replace(/\s*·\s*/g, ", ").replace(/\s+/g, " ").trim();
+  }
+
+  // texte d'un élément sans les <small> (sources, avertissements)
+  function texte(el) {
+    var c = el.cloneNode(true);
+    c.querySelectorAll("small").forEach(function (x) { x.remove(); });
+    c.querySelectorAll("br").forEach(function (b) { b.replaceWith(" "); });
+    return net(c.textContent);
+  }
+
+  // morceaux courts, chrome coupe les longues phrases
+  function decouper(t) {
+    var res = [];
+    t.replace(/([.!?])\s+/g, "$1|").split("|").forEach(function (ph) {
+      while (ph.length > 200) {
+        var k = ph.lastIndexOf(", ", 199) + 1;
+        if (k < 80) {
+          // coupe sur un espace, jamais au milieu d'un nombre comme 1 000
+          k = 200;
+          while (k > 50 && !(ph[k] === " " && !(/\d/.test(ph[k - 1]) && /\d/.test(ph[k + 1])))) k--;
+          if (k <= 50) k = 200;
+        }
+        res.push(ph.slice(0, k));
+        ph = ph.slice(k).trim();
+      }
+      if (ph) res.push(ph);
+    });
+    return res;
+  }
+
+  function ajouter(titre, corps) {
+    if (!/[.!?]$/.test(titre)) titre += ".";
+    morceaux.push(titre);
+    decouper(corps).forEach(function (m) { morceaux.push(m); });
+  }
+
+  // titre + contenu de chaque article, dans l'ordre de la page
+  function collecter() {
+    morceaux = [];
+    document.querySelectorAll("li, h3").forEach(function (el) {
+      if (el.tagName === "LI") {
+        var fort = el.querySelector("strong");
+        if (!fort) return;
+        var titre = net(fort.textContent);
+        var c = el.cloneNode(true);
+        c.querySelector("strong").remove();
+        ajouter(titre, texte(c).replace(/^[:\s]+/, ""));
+      } else {
+        var corps = [], s = el.nextElementSibling;
+        while (s && s.tagName === "P") {
+          corps.push(texte(s));
+          s = s.nextElementSibling;
+        }
+        ajouter(net(el.textContent), corps.join(" ").trim());
+      }
+    });
+  }
+
+  function choisirVoix() {
+    var vs = synth.getVoices().filter(function (v) { return /^fr/i.test(v.lang); });
+    voix = vs.filter(function (v) { return /^fr[-_]FR/i.test(v.lang); })[0] || vs[0] || null;
+  }
+  choisirVoix();
+  synth.addEventListener("voiceschanged", choisirVoix);
+
+  function dire() {
+    if (etat !== "lecture") return;
+    if (i >= morceaux.length) { arreter(); return; }
+    var u = new SpeechSynthesisUtterance(morceaux[i]);
+    u.lang = "fr-FR";
+    if (voix) u.voice = voix;
+    u.rate = parseFloat(vitesse.value);
+    u.onstart = function () { echecs = 0; msg.textContent = ""; };
+    u.onend = function () { if (u === courant) { i++; dire(); } };
+    u.onerror = function (e) {
+      if (u !== courant || e.error === "canceled" || e.error === "interrupted") return;
+      // trois échecs de suite = pas de voix utilisable, on arrête au lieu de défiler en silence
+      echecs++;
+      if (echecs >= 3) {
+        arreter();
+        msg.textContent = "Aucune voix disponible sur ce navigateur";
+        return;
+      }
+      i++; dire();
+    };
+    courant = u;
+    synth.speak(u);
+  }
+
+  // empêche l'écran du téléphone de se verrouiller, sinon la lecture s'arrête
+  function garderEveille() {
+    if (!navigator.wakeLock || verrou) return;
+    navigator.wakeLock.request("screen").then(function (w) {
+      verrou = w;
+      w.addEventListener("release", function () { verrou = null; });
+    }).catch(function () {});
+  }
+  function lacher() {
+    if (verrou) { verrou.release().catch(function () {}); verrou = null; }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && etat === "lecture") garderEveille();
+  });
+
+  function arreter() {
+    echecs = 0;
+    etat = "stop"; i = 0; courant = null;
+    synth.cancel();
+    lacher();
+    libelle("lire", "Lire");
+  }
+
+  bLire.onclick = function () {
+    if (etat === "lecture") {
+      // pause = on coupe, la reprise recommence au morceau en cours
+      etat = "pause"; courant = null;
+      synth.cancel();
+      lacher();
+      libelle("lire", "Reprendre");
+    } else {
+      if (etat === "stop") { collecter(); i = 0; msg.textContent = ""; }
+      etat = "lecture";
+      libelle("pause", "Pause");
+      garderEveille();
+      synth.cancel();
+      dire();
+    }
+  };
+  bStop.onclick = arreter;
+  vitesse.onchange = function () {
+    if (etat === "lecture") { courant = null; synth.cancel(); dire(); }
+  };
+  window.addEventListener("pagehide", function () { synth.cancel(); });
+})();
+</script>
+</body></html>
