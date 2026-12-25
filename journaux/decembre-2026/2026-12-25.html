@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{max-width:720px;margin:2em auto;padding:0 1em;font:17px/1.6 system-ui,sans-serif;color:#222;background:#fafafa}
+h1{font-size:1.6em}h2{margin-top:2em;border-bottom:1px solid #ccc}a{color:#0b5cad}small{color:#666}
+.info{margin-bottom:0}.info+h2{margin-top:.5em}
+@media(prefers-color-scheme:dark){body{background:#1b1b1b;color:#ddd}a{color:#7ab4f5}small{color:#999}}
+#audio{--fg:#222;--bg:#fafafa;--ligne:#bbb;position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin:0;padding:.6em 0;background:var(--bg)}
+#audio button,#audio select{display:inline-flex;align-items:center;gap:.45em;font:inherit;font-size:.9em;line-height:1;color:var(--fg);background:transparent;border:1px solid var(--ligne);border-radius:999px;padding:.6em 1.1em;cursor:pointer;transition:background .15s,color .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+#audio select{appearance:none;-webkit-appearance:none;padding-right:1.1em;text-align:center}
+#audio button:hover,#audio select:hover{border-color:var(--fg)}
+#audio button:active{background:var(--fg);color:var(--bg)}
+#audio button:focus-visible,#audio select:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+#audio-lire{min-width:7.5em;justify-content:center}
+@media(prefers-color-scheme:dark){#audio{--fg:#ddd;--bg:#1b1b1b;--ligne:#555}}
+</style>
+<title>Journal du vendredi 25 décembre 2026</title>
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml"></head><body>
+<p><small><a href="../decembre-2026/2026-12-24.html">← journal précédent</a></small></p>
+<h1>Journal du vendredi 25 décembre 2026</h1>
+<p id="audio"><button id="audio-lire" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span>Lire</span></button><button id="audio-stop" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1" fill="currentColor"/></svg><span>Stop</span></button><select id="audio-vitesse" aria-label="Vitesse de lecture"><option value="1">1x</option><option value="1.25">1,25x</option><option value="1.5">1,5x</option><option value="1.75">1,75x</option></select><small id="audio-msg" role="status"></small></p>
+<!--corps-->
+<p class="info"><em>149 articles collectés, 149 triés par Haiku, 12 retenus (les plus pertinents et intéressants), environ 10 min de lecture<br>Pour accéder aux anciens journaux ou au flux RSS, vous pouvez trouver ça sur <a href="https://github.com/Claipousse/veille" target="_blank" rel="noopener">github</a> :)</em></p>
+<h2>💻 Tech</h2>
+<ul><li><strong>Meta interdit de vendre ses lunettes connectées aux Pays-Bas</strong> : Le tribunal d&#x27;Amsterdam a interdit la vente des lunettes connectées de Meta aux Pays-Bas, avec effet immédiat, jeudi 24 décembre. Saisi en référé par les fondations Offlimits et The Firewall, deux organisations de défense de la vie privée, il a estimé que ces lunettes, qui filment discrètement les passants et envoient les images aux serveurs de Meta, violent le RGPD, le règlement européen sur la protection des données. Les vidéos et sons déjà enregistrés ne peuvent plus être exploités, y compris pour entraîner des modèles d&#x27;IA. En cas de non-respect, Meta devra payer 100 000 euros par jour à partir du 18 janvier 2027, plafonnés à 10 millions.<br>Le mécanisme tient à la conception : la caméra est discrète, et l&#x27;assistant IA envoie les images aux serveurs de Meta pour répondre aux questions. Meta affirmait flouter les visages, mais des tests de The Firewall ont montré que les lunettes reconnaissent des personnes connues. Le juge estime aussi que le voyant lumineux ne protège pas assez. <small>(<a href="https://www.thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct" target="_blank" rel="noopener">Hacker News 300+</a>, <a href="https://www.lemondeinformatique.fr/it-direction/la-justice-neerlandaise-ordonne-a-meta-de-suspendre-la-vente-de-ses-lunettes-connectees" target="_blank" rel="noopener">Le Monde Informatique</a>)</small></li><li><strong>Cohere finalise sa fusion avec l&#x27;allemand Aleph Alpha</strong> : Cohere, entreprise canadienne qui développe des modèles de langage, a annoncé mercredi 23 décembre avoir finalisé sa fusion avec Aleph Alpha, éditeur allemand d&#x27;IA souveraine, après avoir obtenu toutes les autorisations réglementaires. Le centre de recherche d&#x27;Aleph Alpha reste à Heidelberg, et deux dirigeants allemands rejoignent la direction, dont Samuel Weinbach, cofondateur, qui dirigera la recherche. Le montant de la transaction n&#x27;a pas été communiqué.<br>Aleph Alpha a publié en novembre Bienenelfe 1.1, un grand modèle de langage bilingue allemand-anglais de 75 milliards de paramètres, sous licence Apache 2.0, une licence libre qui permet de réutiliser ses paramètres. Depuis le 21 décembre, une version hébergée est accessible via un accord avec le suédois Opper : les requêtes passent par sa passerelle à Stockholm, puis sont traitées sur les serveurs d&#x27;Aleph Alpha en Allemagne, sans que l&#x27;entreprise ait besoin de sa propre infrastructure. <small>(<a href="https://www.lemondeinformatique.fr/donnees-ia/cohere-finalise-sa-fusion-avec-l-allemand-aleph-alpha" target="_blank" rel="noopener">Le Monde Informatique</a>)</small></li><li><strong>HPE courtise les clients fuyant VMware avec VM Essentials</strong> : HPE, Hewlett Packard Enterprise, pousse son logiciel VM Essentials (VME) auprès des clients qui quittent VMware, le logiciel de virtualisation racheté en 2023 par Broadcom, un groupe américain. Depuis, les changements de licences et de tarifs ont poussé de nombreuses entreprises ailleurs, AT&amp;T affirmant avoir subi une hausse de 1 050 pour cent. VME repose sur KVM, un hyperviseur libre intégré à Linux, et sur Morpheus, un outil de gestion. HPE revendique près de 2 800 clients, sur environ 1,8 million de cœurs de processeur.<br>Pour convaincre, HPE offre aux revendeurs trois ans de licences gratuites pour leurs propres équipes informatiques, ne payant que le support. Elle propose aussi du financement à 0 % et des licences de migration à 1 dollar pour 25 machines virtuelles à la fois. Mais la migration reste le point faible : HPE reconnaît ne pas avoir assez de formations pour répondre à la demande des partenaires. <small>(<a href="https://www.theregister.com/virtualization/2026/12/24/hpe-digs-not-so-secret-escape-tunnel-for-vmware-inmates/5317345" target="_blank" rel="noopener">The Register</a>)</small></li><li><strong>Oracle ne gardera plus qu&#x27;une version de Solaris en support complet</strong> : Oracle ne prendra bientôt plus en charge qu&#x27;une seule version de Solaris, son système d&#x27;exploitation Unix racheté avec Sun Microsystems en 2009 pour 7,4 milliards de dollars. En janvier 2027, les versions 10 et 11.3 n&#x27;auront plus que le « sustaining support », qui donne accès aux mises à jour existantes mais à aucune nouveauté. Seule la version 11.4 restera suivie, avec des correctifs deux fois par trimestre au lieu d&#x27;un par mois, et un support prolongé jusqu&#x27;en 2037.<br>Solaris était réputé pour sa compatibilité ascendante grâce aux Solaris Zones, une virtualisation légère proche des conteneurs Docker, qui faisaient tourner d&#x27;anciennes versions du système sur une version récente. Cela a gardé en service des applications C, C++ et Java pendant très longtemps. Pour le cabinet d&#x27;analyse Gartner, migrer reste risqué, car les plateformes cloud imposent des cycles rapides dont le coût récurrent peut ruiner le calcul économique. <small>(<a href="https://www.theregister.com/os-platforms/2026/12/24/solaris-gets-closer-to-a-final-sunset-as-oracle-ends-support-for-all-but-one-version/5316873" target="_blank" rel="noopener">The Register</a>)</small></li><li><strong>Rust 1.101 : optimisation fonction par fonction et chemins nettoyés</strong> : La version 1.101 du langage Rust, conçu pour éviter les erreurs de gestion de la mémoire, est sortie. Son principal ajout est l&#x27;attribut #[optimize], qui indique au compilateur comment optimiser une fonction précise : pour la taille du code (size), pour la vitesse (speed), ou sans optimisation (none). Cela sert notamment au débogage d&#x27;une fonction sans pénaliser le reste du programme. Ces attributs restent de simples indications, sans effet si les optimisations sont désactivées globalement.<br>Cargo, le gestionnaire de paquets de Rust, reçoit aussi l&#x27;option trim-paths, encore facultative, qui retire des exécutables les chemins absolus, comme le répertoire personnel de l&#x27;utilisateur, ce qui évite les fuites d&#x27;informations et aide aux compilations reproductibles. Cargo utilise désormais le client Git du système pour récupérer les dépendances : il respecte ainsi la configuration SSH et les identifiants de l&#x27;utilisateur. S&#x27;il est absent, il revient à sa version intégrée, mais les développeurs prévoient de rendre Git obligatoire. <small>(<a href="https://lwn.net/Articles/1116414/" target="_blank" rel="noopener">LWN</a>, <a href="https://linuxiac.com/rust-1-101-released-with-per-function-optimization-controls/" target="_blank" rel="noopener">Linuxiac</a>)</small></li><li><strong>Kali Linux 2026.4 : GNOME 51 et cinq nouveaux outils</strong> : Kali Linux 2026.4, la dernière version de l&#x27;année de cette distribution Debian dédiée aux tests d&#x27;intrusion et à l&#x27;investigation numérique, est disponible. Elle passe au bureau GNOME 51, ajoute cinq outils et 148 mises à jour de paquets, et fait passer le noyau de Linux 7.1 à 7.2. Parmi les nouveautés, cryptolyzer analyse les protocoles et configurations cryptographiques, et koi gère plusieurs sessions de reverse shell, ces accès qu&#x27;une cible compromise ouvre vers l&#x27;attaquant.<br>Les développeurs ont aussi corrigé les failles connues de Ruby, Node.js, PHP 8.4 et Nginx, face au nombre croissant de rapports automatiques demandant ces mises à jour. Pour mettre à jour une installation existante, il suffit de lancer sudo apt update &amp;&amp; sudo apt full-upgrade : la première commande actualise la liste des paquets, la seconde installe toutes les mises à jour. <small>(<a href="https://linuxiac.com/kali-linux-2026-4-released-with-gnome-51-five-new-tools/" target="_blank" rel="noopener">Linuxiac</a>)</small></li><li><strong>Arch Linux supprime gcc-libs au profit de paquets séparés</strong> : Arch Linux va supprimer le paquet gcc-libs avec la prochaine version de GCC, le compilateur de GNU. Jusqu&#x27;ici, ce paquet regroupait d&#x27;un seul bloc plusieurs bibliothèques d&#x27;exécution : une application qui n&#x27;avait besoin que de la bibliothèque C++ (libstdc++) installait aussi celles de Fortran, d&#x27;Objective-C, d&#x27;OpenMP ou des outils de sanitizers, qu&#x27;elle n&#x27;utilisait jamais. Désormais, onze paquets séparés remplacent gcc-libs, et chaque logiciel peut déclarer exactement ceux dont il a besoin.<br>L&#x27;économie d&#x27;espace est faible sur un ordinateur de bureau, mais elle compte pour les images de conteneurs et de machines virtuelles. Les dépôts officiels ayant fini leur migration, ce sont désormais les paquets de l&#x27;AUR, le dépôt communautaire d&#x27;Arch, qu&#x27;il faut vérifier. Il suffit de lancer pacman -Qi gcc-libs et de regarder le champ « Required By » : si des paquets AUR y figurent, leurs mainteneurs doivent être prévenus avant la suppression. <small>(<a href="https://linuxiac.com/arch-linux-to-drop-gcc-libs-with-the-next-gcc-release/" target="_blank" rel="noopener">Linuxiac</a>)</small></li></ul>
+<h2>🛡️ Cyber</h2>
+<ul><li><strong>PaperCut : des attaques assistées par IA exploitent des failles non corrigées</strong> : PaperCut, éditeur de logiciels de gestion d&#x27;impression, avertit que des attaquants exploitent plusieurs failles zero-day, c&#x27;est-à-dire non encore corrigées, sur ses serveurs NG et MF exposés sur Internet. Il évoque des attaques multi-étapes générées par intelligence artificielle, signalées notamment par Anthropic, l&#x27;éditeur de Claude, qui a utilisé son modèle pour reproduire les failles en laboratoire. Les correctifs arrivent avec les versions 26.0.8 et 25.0.15 le 28 décembre à 23 h UTC. D&#x27;ici là, il faut couper l&#x27;accès Internet aux serveurs et chercher des signes de compromission.<br>Parmi les indices : comptes administrateurs inconnus, plugins inattendus dans le dossier lib-ext, fichier server.log modifié ou tronqué, et connexions sortantes vers des adresses inconnues. PaperCut prévient que des bots automatisés font de la rétro-ingénierie des correctifs, c&#x27;est-à-dire qu&#x27;ils analysent le code de la mise à jour pour en déduire la faille, en 24 à 48 heures. Les versions 24 et antérieures ne recevront pas de correctif : il faut passer à la version 26. <small>(<a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" target="_blank" rel="noopener">The Hacker News</a>, <a href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/" target="_blank" rel="noopener">BleepingComputer</a>, <a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-025/" target="_blank" rel="noopener">CERT-FR Alertes</a>)</small></li><li><strong>Une porte dérobée dans anacron, présente depuis décembre 2025</strong> : Des chercheurs de Google ont découvert une porte dérobée dans anacron, un outil Unix de tâches planifiées, présente dans les versions 2.3-46 à 2.3-53 empaquetées par Debian. Introduite par un correctif censé vérifier les empreintes des fichiers, elle cache dans une liste de messages d&#x27;erreur une empreinte SHA-256, une signature numérique unique d&#x27;un fichier.<br>Si un fichier temporaire /tmp/anacron-XXXXXXX d&#x27;exactement 4 Ko correspond à cette empreinte, anacron le transforme en commande d&#x27;envoi de courriel et l&#x27;exécute en root. Une modification masque aussi la tâche dans les journaux. Les chercheurs n&#x27;ont pas identifié la charge utile, probablement un programme de départ, mais ont réussi à faire exécuter leur propre commande en root. <small>(<a href="https://www.openwall.com/lists/oss-security/2026/12/24/12" target="_blank" rel="noopener">Hacker News 300+</a>)</small></li><li><strong>Trellix HX : trois failles critiques exploitées, dont une notée 10.0</strong> : Trellix, éditeur de sécurité, a publié des correctifs pour trois failles critiques de ses boîtiers HX, déjà exploitées selon l&#x27;agence néerlandaise NCSC-NL. La plus grave, notée 10.0 sur l&#x27;échelle CVSS, est une faille SSRF, c&#x27;est-à-dire une requête forgée qui pousse le serveur à agir à la place de l&#x27;attaquant, permettant d&#x27;exécuter des commandes sans authentification. Deux autres failles, notées 9.2, permettent de contourner l&#x27;authentification et d&#x27;envoyer des fichiers arbitraires.<br>Trellix a confirmé l&#x27;exploitation d&#x27;une faille zero-day le 5 décembre. Il recommande de déconnecter les boîtiers HX-DMZ, d&#x27;appliquer le correctif HX-DMZ HF1 et de restreindre l&#x27;accès au port de gestion 3000. Les trois failles figurent désormais dans le catalogue KEV, une liste de failles connues comme exploitées. <small>(<a href="https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html" target="_blank" rel="noopener">The Hacker News</a>)</small></li><li><strong>Singapour : une fuite touche environ 1,1 million de personnes à NHG Health</strong> : Le groupe de santé publique singapourien NHG Health, qui gère hôpitaux et cliniques du centre et du nord du pays, signale une fuite touchant environ 1,1 million de personnes. Des pirates ont accédé à son système de gestion de la relation client (CRM) à trois reprises, en août et septembre 2026, via une application de sondage de satisfaction. Le ministre de la Santé évoque l&#x27;utilisation possible d&#x27;outils d&#x27;IA.<br>Les données exposées sont les noms, coordonnées, numéros d&#x27;identité nationale (NRIC), âges et codes administratifs de maladies chroniques. Les dossiers médicaux et les données financières, hébergés séparément, n&#x27;ont pas été touchés. L&#x27;enquête pointe une faiblesse d&#x27;application et l&#x27;usage d&#x27;une clé de session, un jeton qui prouve qu&#x27;une connexion est déjà authentifiée, ce qui rendait l&#x27;activité proche d&#x27;un accès légitime. Le compte a été désactivé et les enquêtes mises hors ligne. <small>(<a href="https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/" target="_blank" rel="noopener">BleepingComputer</a>, <a href="https://databreaches.net/2026/12/24/singapore-health-group-investigates-cyberattack/" target="_blank" rel="noopener">DataBreaches.net</a>)</small></li><li><strong>Amendes.gouv.fr : un pirate revendique 2,7 millions d&#x27;amendes</strong> : Un pirate surnommé Angel_Batista a diffusé le 24 décembre une archive de 6,3 Go sur un forum cybercriminel, qu&#x27;il dit extraite d&#x27;amendes.gouv.fr, le portail de paiement des contraventions géré par la DGFiP, la direction générale des finances publiques. Le site FrenchBreaches y a recensé 2 731 067 références d&#x27;amendes, datées du 15 mars 2005 au 19 décembre 2026. Dans 1,1 million de dossiers figurent aussi le type de carte bancaire, sa date d&#x27;expiration et son numéro partiellement masqué.<br>Rien n&#x27;est confirmé. Selon FrenchBreaches, l&#x27;extraction aurait duré trois jours sans détection et la faille serait toujours active, mais l&#x27;authenticité des fichiers et le nombre réel de personnes concernées restent à établir. Le pirate affirme aussi détenir un secret protégeant les données. L&#x27;ANTAI, l&#x27;agence qui traite les infractions, alerte déjà contre les faux avis de contravention, et ces données pourraient servir à des campagnes d&#x27;hameçonnage crédibles. <small>(<a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/amendes-gouv-fr-un-pirate-revendique-la-fuite-de-2-7-millions-d-amendes-et-de-donnees-bancaires" target="_blank" rel="noopener">Le Monde Informatique</a>, <a href="https://www.zataz.com/amendes-gouv-fr-27-millions-damendes-dans-la-nature/" target="_blank" rel="noopener">Zataz</a>)</small></li></ul>
+<h2>🎯 Focus RaaS</h2>
+<p>Rien de neuf aujourd'hui.</p>
+<h2>🧠 Le concept du jour</h2>
+<h3>JSON et YAML : deux façons d&#x27;écrire des données structurées</h3>
+<p>JSON et YAML sont deux formats pour écrire des données structurées, lisibles par une machine et, pour YAML, facilement lisibles par un humain. JSON (JavaScript Object Notation) représente les données avec des accolades pour les objets, des crochets pour les listes et des guillemets obligatoires autour des clés et des textes. Il est partout : réponses d&#x27;API web, fichiers de configuration de nombreux logiciels, échanges entre applications. Son défaut est sa lourdeur, et il n&#x27;accepte pas les commentaires. Par exemple, {&quot;serveur&quot;: {&quot;nom&quot;: &quot;web01&quot;, &quot;port&quot;: 22, &quot;actif&quot;: true}} décrit un serveur en une seule ligne.</p>
+<p>YAML, lui, repose sur l&#x27;indentation, sans accolades ni guillemets obligatoires, et accepte les commentaires introduits par #. Le même serveur s&#x27;écrit : serveur: puis, indenté de deux espaces, nom: web01, port: 22 et actif: true. C&#x27;est pourquoi YAML sert souvent à écrire des fichiers de configuration qu&#x27;on modifie à la main, comme ceux de Docker Compose, Kubernetes ou GitHub Actions. Attention : une mauvaise indentation change le sens du fichier. Depuis YAML 1.2, tout JSON valide est aussi du YAML valide, ce qui permet de passer de l&#x27;un à l&#x27;autre. Dans la pratique, il suffit de vérifier la syntaxe avec un petit outil de validation avant de déployer, car une seule virgule oubliée bloque souvent le démarrage du service.</p>
+<!--/corps-->
+<script>
+(function () {
+  var barre = document.getElementById("audio");
+  var synth = window.speechSynthesis;
+  if (!synth || !window.SpeechSynthesisUtterance) {
+    barre.textContent = "Lecture audio non disponible sur ce navigateur";
+    return;
+  }
+  var bLire = document.getElementById("audio-lire");
+  var bStop = document.getElementById("audio-stop");
+  var vitesse = document.getElementById("audio-vitesse");
+  var msg = document.getElementById("audio-msg");
+  var echecs = 0;
+  var ICO = {
+    lire: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>'
+  };
+  function libelle(icone, texte) { bLire.innerHTML = ICO[icone] + "<span>" + texte + "</span>"; }
+  var morceaux = [], i = 0, etat = "stop", courant = null, voix = null, verrou = null;
+
+  // on enlève les émojis et les points médians, la voix les lirait mal
+  function net(t) {
+    return t.replace(/\p{Extended_Pictographic}|\uFE0F/gu, "").replace(/\s*·\s*/g, ", ").replace(/\s+/g, " ").trim();
+  }
+
+  // texte d'un élément sans les <small> (sources, avertissements)
+  function texte(el) {
+    var c = el.cloneNode(true);
+    c.querySelectorAll("small").forEach(function (x) { x.remove(); });
+    c.querySelectorAll("br").forEach(function (b) { b.replaceWith(" "); });
+    return net(c.textContent);
+  }
+
+  // morceaux courts, chrome coupe les longues phrases
+  function decouper(t) {
+    var res = [];
+    t.replace(/([.!?])\s+/g, "$1|").split("|").forEach(function (ph) {
+      while (ph.length > 200) {
+        var k = ph.lastIndexOf(", ", 199) + 1;
+        if (k < 80) {
+          // coupe sur un espace, jamais au milieu d'un nombre comme 1 000
+          k = 200;
+          while (k > 50 && !(ph[k] === " " && !(/\d/.test(ph[k - 1]) && /\d/.test(ph[k + 1])))) k--;
+          if (k <= 50) k = 200;
+        }
+        res.push(ph.slice(0, k));
+        ph = ph.slice(k).trim();
+      }
+      if (ph) res.push(ph);
+    });
+    return res;
+  }
+
+  function ajouter(titre, corps) {
+    if (!/[.!?]$/.test(titre)) titre += ".";
+    morceaux.push(titre);
+    decouper(corps).forEach(function (m) { morceaux.push(m); });
+  }
+
+  // titre + contenu de chaque article, dans l'ordre de la page
+  function collecter() {
+    morceaux = [];
+    document.querySelectorAll("li, h3").forEach(function (el) {
+      if (el.tagName === "LI") {
+        var fort = el.querySelector("strong");
+        if (!fort) return;
+        var titre = net(fort.textContent);
+        var c = el.cloneNode(true);
+        c.querySelector("strong").remove();
+        ajouter(titre, texte(c).replace(/^[:\s]+/, ""));
+      } else {
+        var corps = [], s = el.nextElementSibling;
+        while (s && s.tagName === "P") {
+          corps.push(texte(s));
+          s = s.nextElementSibling;
+        }
+        ajouter(net(el.textContent), corps.join(" ").trim());
+      }
+    });
+  }
+
+  function choisirVoix() {
+    var vs = synth.getVoices().filter(function (v) { return /^fr/i.test(v.lang); });
+    voix = vs.filter(function (v) { return /^fr[-_]FR/i.test(v.lang); })[0] || vs[0] || null;
+  }
+  choisirVoix();
+  synth.addEventListener("voiceschanged", choisirVoix);
+
+  function dire() {
+    if (etat !== "lecture") return;
+    if (i >= morceaux.length) { arreter(); return; }
+    var u = new SpeechSynthesisUtterance(morceaux[i]);
+    u.lang = "fr-FR";
+    if (voix) u.voice = voix;
+    u.rate = parseFloat(vitesse.value);
+    u.onstart = function () { echecs = 0; msg.textContent = ""; };
+    u.onend = function () { if (u === courant) { i++; dire(); } };
+    u.onerror = function (e) {
+      if (u !== courant || e.error === "canceled" || e.error === "interrupted") return;
+      // trois échecs de suite = pas de voix utilisable, on arrête au lieu de défiler en silence
+      echecs++;
+      if (echecs >= 3) {
+        arreter();
+        msg.textContent = "Aucune voix disponible sur ce navigateur";
+        return;
+      }
+      i++; dire();
+    };
+    courant = u;
+    synth.speak(u);
+  }
+
+  // empêche l'écran du téléphone de se verrouiller, sinon la lecture s'arrête
+  function garderEveille() {
+    if (!navigator.wakeLock || verrou) return;
+    navigator.wakeLock.request("screen").then(function (w) {
+      verrou = w;
+      w.addEventListener("release", function () { verrou = null; });
+    }).catch(function () {});
+  }
+  function lacher() {
+    if (verrou) { verrou.release().catch(function () {}); verrou = null; }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && etat === "lecture") garderEveille();
+  });
+
+  function arreter() {
+    echecs = 0;
+    etat = "stop"; i = 0; courant = null;
+    synth.cancel();
+    lacher();
+    libelle("lire", "Lire");
+  }
+
+  bLire.onclick = function () {
+    if (etat === "lecture") {
+      // pause = on coupe, la reprise recommence au morceau en cours
+      etat = "pause"; courant = null;
+      synth.cancel();
+      lacher();
+      libelle("lire", "Reprendre");
+    } else {
+      if (etat === "stop") { collecter(); i = 0; msg.textContent = ""; }
+      etat = "lecture";
+      libelle("pause", "Pause");
+      garderEveille();
+      synth.cancel();
+      dire();
+    }
+  };
+  bStop.onclick = arreter;
+  vitesse.onchange = function () {
+    if (etat === "lecture") { courant = null; synth.cancel(); dire(); }
+  };
+  window.addEventListener("pagehide", function () { synth.cancel(); });
+})();
+</script>
+</body></html>
