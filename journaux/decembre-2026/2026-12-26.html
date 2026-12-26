@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{max-width:720px;margin:2em auto;padding:0 1em;font:17px/1.6 system-ui,sans-serif;color:#222;background:#fafafa}
+h1{font-size:1.6em}h2{margin-top:2em;border-bottom:1px solid #ccc}a{color:#0b5cad}small{color:#666}
+.info{margin-bottom:0}.info+h2{margin-top:.5em}
+@media(prefers-color-scheme:dark){body{background:#1b1b1b;color:#ddd}a{color:#7ab4f5}small{color:#999}}
+#audio{--fg:#222;--bg:#fafafa;--ligne:#bbb;position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin:0;padding:.6em 0;background:var(--bg)}
+#audio button,#audio select{display:inline-flex;align-items:center;gap:.45em;font:inherit;font-size:.9em;line-height:1;color:var(--fg);background:transparent;border:1px solid var(--ligne);border-radius:999px;padding:.6em 1.1em;cursor:pointer;transition:background .15s,color .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+#audio select{appearance:none;-webkit-appearance:none;padding-right:1.1em;text-align:center}
+#audio button:hover,#audio select:hover{border-color:var(--fg)}
+#audio button:active{background:var(--fg);color:var(--bg)}
+#audio button:focus-visible,#audio select:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+#audio-lire{min-width:7.5em;justify-content:center}
+@media(prefers-color-scheme:dark){#audio{--fg:#ddd;--bg:#1b1b1b;--ligne:#555}}
+</style>
+<title>Journal du samedi 26 décembre 2026</title>
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml"></head><body>
+<p><small><a href="../decembre-2026/2026-12-25.html">← journal précédent</a></small></p>
+<h1>Journal du samedi 26 décembre 2026</h1>
+<p id="audio"><button id="audio-lire" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span>Lire</span></button><button id="audio-stop" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1" fill="currentColor"/></svg><span>Stop</span></button><select id="audio-vitesse" aria-label="Vitesse de lecture"><option value="1">1x</option><option value="1.25">1,25x</option><option value="1.5">1,5x</option><option value="1.75">1,75x</option></select><small id="audio-msg" role="status"></small></p>
+<!--corps-->
+<p class="info"><em>127 articles collectés, 127 triés par Haiku, 5 retenus (les plus pertinents et intéressants), environ 5 min de lecture<br>Pour accéder aux anciens journaux ou au flux RSS, vous pouvez trouver ça sur <a href="https://github.com/Claipousse/veille" target="_blank" rel="noopener">github</a> :)</em></p>
+<h2>💻 Tech</h2>
+<p>Rien à signaler.</p>
+<h2>🛡️ Cyber</h2>
+<ul><li><strong>Cyberattaques en série à Noël : ministère de l&#x27;Intérieur, amendes, Suez et TotalEnergies</strong> : Autour de Noël, plusieurs intrusions ont été révélées. Au ministère de l&#x27;Intérieur, des connexions malveillantes visaient Hesperis, le système qui gère les téléphones professionnels et donne accès aux messageries. Moins de 20 comptes sur 15 000 ont été touchés, et la DGSI, la direction générale de la sécurité intérieure, enquête sur une possible attaque au profit d&#x27;une puissance étrangère.<br>Une seconde enquête porte sur les données de 2,7 millions d&#x27;amendes, diffusées sur un forum cybercriminel dans une archive de 6,3 Go. Le télépaiement a été suspendu. Chez Suez, au moins 24 portails clients de services d&#x27;eau restent suspendus. À Versailles, Lyon et Dijon, des prestataires du stationnement ont été visés, et l&#x27;aéroport de Nice a subi la fuite d&#x27;une filiale de La Poste. Aucun lien entre ces affaires n&#x27;a été établi. <small>(<a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-en-serie-a-noel-de-la-place-beauvau-a-suez-et-totalenergies" target="_blank" rel="noopener">Le Monde Informatique</a>)</small></li><li><strong>Une clé de signature d&#x27;Adoptium fuite et une fiche Temurin 17 modifiée</strong> : Le 25 décembre, un compte robot d&#x27;Eclipse Adoptium, le projet qui publie Temurin (un kit de développement Java gratuit très utilisé), a fait pointer le lien de téléchargement de Temurin 17 pour Linux vers un hébergeur extérieur pendant un peu plus de quatre minutes. La fiche de la place de marché gardait le nom officiel et la somme de contrôle SHA-256 (une empreinte qui vérifie l&#x27;intégrité d&#x27;un fichier), donc un client qui vérifie cette empreinte rejetterait le fichier. Rien ne prouve que la modification ait été servie. Adoptium a confirmé l&#x27;incident et coupé son API de téléchargement.<br>Des workflows poussés par deux comptes robots ont affiché des secrets d&#x27;intégration continue dans les journaux publics de GitHub, sous forme de nombres que le masquage de la plateforme ne reconnaît pas. La clé qui signe les fiches a ainsi fuité. Le robot a ensuite fusionné sa propre modification sans relecture. Cette clé ne signe pas les archives, qui ont une signature GPG séparée et n&#x27;ont pas changé selon les chercheurs. <small>(<a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html" target="_blank" rel="noopener">The Hacker News</a>)</small></li><li><strong>Adminer : faille critique avant authentification, l&#x27;image Docker officielle reste vulnérable</strong> : Adminer, un outil web d&#x27;administration de bases de données, corrige en version 6.3.4 une faille notée 9,8 sur 10. Un visiteur sans compte peut exécuter du code sur le serveur depuis la page de connexion. Aucune attaque réelle n&#x27;avait été signalée, mais l&#x27;avis publie une preuve de concept, un code d&#x27;exemple qui démontre l&#x27;attaque. L&#x27;image Docker officielle, un conteneur, pointait encore vers la version 6.3.2 vulnérable, alors qu&#x27;elle est téléchargée plus de 100 millions de fois.<br>Adminer ouvre une connexion vers le serveur de base indiqué par le visiteur avant de vérifier le mot de passe. Un octet nul, caractère qui marque la fin d&#x27;un texte, placé dans le nom de la base coupe la chaîne de connexion chez PHP, et le nom d&#x27;utilisateur est lu comme options. L&#x27;une d&#x27;elles fait charger, comme bibliothèque OpenSSL, un fichier envoyé dans la même requête. Le correctif ajoute la vérification dans le code PDO partagé. Toutes les versions jusqu&#x27;à 6.3.3 sont concernées. <small>(<a href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html" target="_blank" rel="noopener">The Hacker News</a>)</small></li><li><strong>AirDrop : une faille TLS d&#x27;iOS permet d&#x27;ouvrir un PDF sans clic</strong> : Le 24 décembre, la société Calif publie une chaîne d&#x27;attaque complète via AirDrop, le partage sans fil d&#x27;Apple, sans aucun clic de la victime, même avec le réglage « Contacts uniquement ». Elle part d&#x27;une faille corrigée par Apple dans iOS 27.3.1 (CVE-2026-114015), notée 8,1 sur 10. Calif a démontré l&#x27;attaque sur un iPhone 18 Pro sous iOS 27.3 : un PDF piégé est accepté et ouvert. Les trois derniers maillons, un exploit du lecteur PDF, une évasion de bac à sable et un exploit du noyau, ne sont pas publiés.<br>La bibliothèque BoringSSL d&#x27;Apple, qui gère TLS (le chiffrement des connexions), ignorait en silence un certificat mal formé en première position. Le certificat suivant prenait alors la place du certificat feuille, celui de l&#x27;identité, sans que la clé de signature soit comparée à ce certificat. Un attaquant peut donc signer avec sa propre clé, puis présenter le certificat authentique d&#x27;un tiers. Le correctif rend cette erreur fatale. <small>(<a href="https://calif.io/research/airdrop" target="_blank" rel="noopener">Hacker News 300+</a>, <a href="https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html" target="_blank" rel="noopener">The Hacker News</a>)</small></li><li><strong>Lazarus réécrit BLINDINGCAN et cible les mots de passe de Chrome et Edge</strong> : Le groupe Lazarus, lié à la Corée du Nord, utilise une nouvelle génération de BLINDINGCAN, un logiciel espion d&#x27;accès à distance documenté publiquement par la CISA, l&#x27;agence américaine de cybersécurité, en août 2020. Repéré sur une machine au Japon en novembre 2026, il garde ses commandes mais son code a été réécrit. Il arrive par des courriels d&#x27;hameçonnage contenant de faux documents d&#x27;offres d&#x27;emploi, dans la campagne Operation Dream Job.<br>Le module de départ dialogue en HTTPS avec un serveur de commande (C2). Les deux parties échangent des clés X25519, puis chiffrent avec ChaCha20. Le code complet arrive ensuite en mémoire. Des chargeurs DLL, déposés sous des noms légitimes, lancent ChromElevator, un outil public qui extrait la clé de chiffrement ABE de Chrome et Edge, ce qui permet de déchiffrer les mots de passe et cookies. <small>(<a href="https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html" target="_blank" rel="noopener">The Hacker News</a>)</small></li></ul>
+<h2>🎯 Focus RaaS</h2>
+<p>Rien de neuf aujourd'hui.</p>
+<h2>🧠 Le concept du jour</h2>
+<h3>API REST : parler à un service web avec les verbes HTTP</h3>
+<p>Une API, ou interface de programmation, est la porte d&#x27;entrée qu&#x27;un service offre à un logiciel pour lui demander des données ou une action. REST est un style de conception qui s&#x27;appuie sur HTTP, le protocole du web : chaque ressource, comme un utilisateur ou une commande, possède une adresse, appelée URL, et on agit dessus avec des verbes HTTP. GET lit, POST crée, PUT ou PATCH modifient, DELETE supprime. Il n&#x27;y a pas d&#x27;interface graphique : un programme envoie une requête et reçoit une réponse.</p>
+<p>Exemple concret : pour lire l&#x27;utilisateur numéro 7 d&#x27;une boutique, l&#x27;application envoie GET https://api.exemple.fr/utilisateurs/7. Le serveur répond avec un code de statut et souvent un corps en JSON, un format texte lisible par les machines. Le code 200 signifie que tout va bien, et 404 que la ressource n&#x27;existe pas. Pour créer un utilisateur, on envoie POST vers /utilisateurs avec les données en JSON. Les règles clés : chaque requête doit contenir toutes les informations nécessaires, sans dépendre d&#x27;un état gardé par le serveur. Pour tester, la commande curl suffit. Côté sécurité, un jeton d&#x27;authentification voyage dans l&#x27;en-tête, et le trafic passe en HTTPS sur le port 443.</p>
+<!--/corps-->
+<script>
+(function () {
+  var barre = document.getElementById("audio");
+  var synth = window.speechSynthesis;
+  if (!synth || !window.SpeechSynthesisUtterance) {
+    barre.textContent = "Lecture audio non disponible sur ce navigateur";
+    return;
+  }
+  var bLire = document.getElementById("audio-lire");
+  var bStop = document.getElementById("audio-stop");
+  var vitesse = document.getElementById("audio-vitesse");
+  var msg = document.getElementById("audio-msg");
+  var echecs = 0;
+  var ICO = {
+    lire: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>'
+  };
+  function libelle(icone, texte) { bLire.innerHTML = ICO[icone] + "<span>" + texte + "</span>"; }
+  var morceaux = [], i = 0, etat = "stop", courant = null, voix = null, verrou = null;
+
+  // on enlève les émojis et les points médians, la voix les lirait mal
+  function net(t) {
+    return t.replace(/\p{Extended_Pictographic}|\uFE0F/gu, "").replace(/\s*·\s*/g, ", ").replace(/\s+/g, " ").trim();
+  }
+
+  // texte d'un élément sans les <small> (sources, avertissements)
+  function texte(el) {
+    var c = el.cloneNode(true);
+    c.querySelectorAll("small").forEach(function (x) { x.remove(); });
+    c.querySelectorAll("br").forEach(function (b) { b.replaceWith(" "); });
+    return net(c.textContent);
+  }
+
+  // morceaux courts, chrome coupe les longues phrases
+  function decouper(t) {
+    var res = [];
+    t.replace(/([.!?])\s+/g, "$1|").split("|").forEach(function (ph) {
+      while (ph.length > 200) {
+        var k = ph.lastIndexOf(", ", 199) + 1;
+        if (k < 80) {
+          // coupe sur un espace, jamais au milieu d'un nombre comme 1 000
+          k = 200;
+          while (k > 50 && !(ph[k] === " " && !(/\d/.test(ph[k - 1]) && /\d/.test(ph[k + 1])))) k--;
+          if (k <= 50) k = 200;
+        }
+        res.push(ph.slice(0, k));
+        ph = ph.slice(k).trim();
+      }
+      if (ph) res.push(ph);
+    });
+    return res;
+  }
+
+  function ajouter(titre, corps) {
+    if (!/[.!?]$/.test(titre)) titre += ".";
+    morceaux.push(titre);
+    decouper(corps).forEach(function (m) { morceaux.push(m); });
+  }
+
+  // titre + contenu de chaque article, dans l'ordre de la page
+  function collecter() {
+    morceaux = [];
+    document.querySelectorAll("li, h3").forEach(function (el) {
+      if (el.tagName === "LI") {
+        var fort = el.querySelector("strong");
+        if (!fort) return;
+        var titre = net(fort.textContent);
+        var c = el.cloneNode(true);
+        c.querySelector("strong").remove();
+        ajouter(titre, texte(c).replace(/^[:\s]+/, ""));
+      } else {
+        var corps = [], s = el.nextElementSibling;
+        while (s && s.tagName === "P") {
+          corps.push(texte(s));
+          s = s.nextElementSibling;
+        }
+        ajouter(net(el.textContent), corps.join(" ").trim());
+      }
+    });
+  }
+
+  function choisirVoix() {
+    var vs = synth.getVoices().filter(function (v) { return /^fr/i.test(v.lang); });
+    voix = vs.filter(function (v) { return /^fr[-_]FR/i.test(v.lang); })[0] || vs[0] || null;
+  }
+  choisirVoix();
+  synth.addEventListener("voiceschanged", choisirVoix);
+
+  function dire() {
+    if (etat !== "lecture") return;
+    if (i >= morceaux.length) { arreter(); return; }
+    var u = new SpeechSynthesisUtterance(morceaux[i]);
+    u.lang = "fr-FR";
+    if (voix) u.voice = voix;
+    u.rate = parseFloat(vitesse.value);
+    u.onstart = function () { echecs = 0; msg.textContent = ""; };
+    u.onend = function () { if (u === courant) { i++; dire(); } };
+    u.onerror = function (e) {
+      if (u !== courant || e.error === "canceled" || e.error === "interrupted") return;
+      // trois échecs de suite = pas de voix utilisable, on arrête au lieu de défiler en silence
+      echecs++;
+      if (echecs >= 3) {
+        arreter();
+        msg.textContent = "Aucune voix disponible sur ce navigateur";
+        return;
+      }
+      i++; dire();
+    };
+    courant = u;
+    synth.speak(u);
+  }
+
+  // empêche l'écran du téléphone de se verrouiller, sinon la lecture s'arrête
+  function garderEveille() {
+    if (!navigator.wakeLock || verrou) return;
+    navigator.wakeLock.request("screen").then(function (w) {
+      verrou = w;
+      w.addEventListener("release", function () { verrou = null; });
+    }).catch(function () {});
+  }
+  function lacher() {
+    if (verrou) { verrou.release().catch(function () {}); verrou = null; }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && etat === "lecture") garderEveille();
+  });
+
+  function arreter() {
+    echecs = 0;
+    etat = "stop"; i = 0; courant = null;
+    synth.cancel();
+    lacher();
+    libelle("lire", "Lire");
+  }
+
+  bLire.onclick = function () {
+    if (etat === "lecture") {
+      // pause = on coupe, la reprise recommence au morceau en cours
+      etat = "pause"; courant = null;
+      synth.cancel();
+      lacher();
+      libelle("lire", "Reprendre");
+    } else {
+      if (etat === "stop") { collecter(); i = 0; msg.textContent = ""; }
+      etat = "lecture";
+      libelle("pause", "Pause");
+      garderEveille();
+      synth.cancel();
+      dire();
+    }
+  };
+  bStop.onclick = arreter;
+  vitesse.onchange = function () {
+    if (etat === "lecture") { courant = null; synth.cancel(); dire(); }
+  };
+  window.addEventListener("pagehide", function () { synth.cancel(); });
+})();
+</script>
+</body></html>
