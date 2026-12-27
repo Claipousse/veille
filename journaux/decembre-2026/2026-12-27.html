@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{max-width:720px;margin:2em auto;padding:0 1em;font:17px/1.6 system-ui,sans-serif;color:#222;background:#fafafa}
+h1{font-size:1.6em}h2{margin-top:2em;border-bottom:1px solid #ccc}a{color:#0b5cad}small{color:#666}
+.info{margin-bottom:0}.info+h2{margin-top:.5em}
+@media(prefers-color-scheme:dark){body{background:#1b1b1b;color:#ddd}a{color:#7ab4f5}small{color:#999}}
+#audio{--fg:#222;--bg:#fafafa;--ligne:#bbb;position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin:0;padding:.6em 0;background:var(--bg)}
+#audio button,#audio select{display:inline-flex;align-items:center;gap:.45em;font:inherit;font-size:.9em;line-height:1;color:var(--fg);background:transparent;border:1px solid var(--ligne);border-radius:999px;padding:.6em 1.1em;cursor:pointer;transition:background .15s,color .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+#audio select{appearance:none;-webkit-appearance:none;padding-right:1.1em;text-align:center}
+#audio button:hover,#audio select:hover{border-color:var(--fg)}
+#audio button:active{background:var(--fg);color:var(--bg)}
+#audio button:focus-visible,#audio select:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+#audio-lire{min-width:7.5em;justify-content:center}
+@media(prefers-color-scheme:dark){#audio{--fg:#ddd;--bg:#1b1b1b;--ligne:#555}}
+</style>
+<title>Journal du dimanche 27 décembre 2026</title>
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml"></head><body>
+<p><small><a href="../decembre-2026/2026-12-26.html">← journal précédent</a></small></p>
+<h1>Journal du dimanche 27 décembre 2026</h1>
+<p id="audio"><button id="audio-lire" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span>Lire</span></button><button id="audio-stop" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1" fill="currentColor"/></svg><span>Stop</span></button><select id="audio-vitesse" aria-label="Vitesse de lecture"><option value="1">1x</option><option value="1.25">1,25x</option><option value="1.5">1,5x</option><option value="1.75">1,75x</option></select><small id="audio-msg" role="status"></small></p>
+<!--corps-->
+<p class="info"><em>96 articles collectés, 96 triés par Haiku, 12 retenus (les plus pertinents et intéressants), environ 9 min de lecture<br>Pour accéder aux anciens journaux ou au flux RSS, vous pouvez trouver ça sur <a href="https://github.com/Claipousse/veille" target="_blank" rel="noopener">github</a> :)</em></p>
+<h2>💻 Tech</h2>
+<ul><li><strong>AWS facture EBS selon les données réellement stockées</strong> : AWS a lancé deux nouveautés pour EBS, son service de disques virtuels. Les Adaptive Volumes (gp3a et io2a) facturent les données réellement stockées plutôt que la capacité réservée, avec les performances de gp3 et io2. Les volumes Multi-AZ répliquent les données de façon synchrone sur deux zones de disponibilité, des datacenters distincts d&#x27;une même région, sans perte de données lors d&#x27;une bascule.<br>Le gain vient du TRIM : quand une application supprime des données, le système signale au disque que ces blocs sont libres, et EBS peut rendre l&#x27;espace. AWS annonce jusqu&#x27;à 50 % d&#x27;économies sur les gp3a de plus de 250 gigaoctets. Mais les volumes existants doivent être détachés puis rattachés une fois, et sous Linux un fstrim périodique est nécessaire. Les deux nouveautés ne sont pas compatibles entre elles. <small>(<a href="https://www.infoq.com/news/2026/12/aws-ebs-adaptive-volumes/" target="_blank" rel="noopener">InfoQ</a>)</small></li><li><strong>Des modèles ouverts tenant sur un ordinateur portable rattrapent la frontière</strong> : Depuis janvier 2024, les meilleurs modèles ouverts de moins de 40 milliards de paramètres, qui tiennent sur un MacBook Pro de 48 gigaoctets, ont mis en moyenne 11,2 mois à atteindre les modèles de pointe, selon l&#x27;indice ECI de l&#x27;institut de recherche Epoch AI (un score agrégé de capacités). Des agents de code y tournent déjà en local. Si la tendance se confirme, un modèle de cette taille égalant Claude Fable 5, d&#x27;Anthropic, arriverait vers le milieu de 2027.<br>La clé tient à des techniques comme la prédiction de plusieurs jetons à la fois, le déchargement de tables de correspondance sur SSD ou en RAM pour libérer la mémoire vidéo, et l&#x27;attention creuse qui rend praticable une fenêtre de 256 000 jetons. L&#x27;écart reste grand sur les connaissances factuelles, où ces modèles accusent environ 28 mois de retard. <small>(<a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap" target="_blank" rel="noopener">Hacker News 300+</a>)</small></li><li><strong>Les types statiques n&#x27;aident pas les agents de code à réussir davantage</strong> : Une étude d&#x27;Evil Martians, une entreprise de développement, conclut que les types statiques, ces annotations qui décrivent les données et permettent de repérer des erreurs avant l&#x27;exécution, n&#x27;améliorent pas le taux de réussite des agents de code. Sur des benchmarks publics comme SWE-bench Multilingual, qui demandent de corriger de vraies issues GitHub, TypeScript est resté de 2 à 6 points sous JavaScript.<br>Le chiffre souvent cité, 94 % des erreurs de compilation liées aux types, venait d&#x27;une étude sur la génération contrainte de jetons, pas de vrais dépôts. Sur le dépôt Fizzy de 37signals, testé en Ruby avec et sans annotations, le taux de réussite n&#x27;a pas bougé, mais les outils de types ont pris jusqu&#x27;à 28 % du temps des agents. Les échecs venaient de logique ou de conception, que le vérificateur ne peut pas voir. <small>(<a href="https://www.infoq.com/news/2026/12/types-make-agents-no-better/" target="_blank" rel="noopener">InfoQ</a>)</small></li><li><strong>Netflix unifie son inférence de modèles sur une seule plateforme</strong> : Netflix a présenté à la conférence QCon AI de New York cinq ans de consolidation de son inférence, c&#x27;est-à-dire l&#x27;exécution de ses modèles d&#x27;apprentissage automatique pour produire des prédictions. La plateforme sert environ un million de requêtes par seconde pour plus de 300 modèles, de la page d&#x27;accueil à la détection de fraude. Dans l&#x27;ancien routage, un nœud ralenti de cinq secondes épuisait les threads du routeur Switchboard, qui renvoyait alors des erreurs aux appelants.<br>Netflix a remplacé ce routeur par Lightbulb, qui fournit les métadonnées hors de la requête, tandis qu&#x27;un proxy Envoy dans chaque service envoie les appels directement aux clusters. La leçon : garder le chemin critique mince. Une configuration en libre-service remplace désormais des délais pouvant atteindre trois jours, et le modèle et son inférence sont publiés ensemble sous un même identifiant. <small>(<a href="https://www.infoq.com/news/2026/12/netflix-ml-inference-platform/" target="_blank" rel="noopener">InfoQ</a>)</small></li><li><strong>Cloudflare publie Infire, un moteur d&#x27;inférence en Rust</strong> : Cloudflare a publié en open source Infire, un moteur d&#x27;inférence pour grands modèles de langage écrit en Rust, un langage qui garantit la sécurité de la mémoire. Conçu pour Workers AI, son service d&#x27;IA, il est environ 44 % plus rapide au prefill et environ 14 % plus rapide au décodage que SGLang sur Kimi K2.7 Code, testé sur huit GPU NVIDIA H200. Infire ne gère pas les architectures les plus récentes et ne sera plus utilisé pour de nouveaux modèles : il sert désormais de référence.<br>Le prefill traite le prompt et construit le cache KV, la mémoire des calculs d&#x27;attention, puis le décodage génère les mots de la réponse. Pour éviter que les deux phases se disputent le même GPU, Infire les sépare sur des machines dédiées, avec un routeur en amont. Le cache KV passe directement d&#x27;une mémoire GPU à l&#x27;autre grâce à RDMA, un accès mémoire à distance qui évite de repasser par le processeur. <small>(<a href="https://www.infoq.com/news/2026/12/cloudflare-infire-rust-inference/" target="_blank" rel="noopener">InfoQ</a>)</small></li><li><strong>Distrobox 2.0 : toutes les distributions Linux dans votre terminal</strong> : Distrobox lance dans votre terminal un conteneur d&#x27;une autre distribution Linux (Fedora, openSUSE, Alpine, Rocky Linux) sans quitter la vôtre. Il s&#x27;appuie sur Podman ou Docker, des moteurs de conteneurs, et relie le conteneur à votre dossier personnel, vos clés USB, le son et l&#x27;affichage graphique. La version 2.0 devient un binaire unique réécrit en Go, qui détecte seul Podman ou Docker et améliore la prise en charge des GPU NVIDIA et AMD.<br>Pour l&#x27;essayer : distrobox create --image alpine mon-conteneur, puis distrobox enter mon-conteneur pour s&#x27;y connecter. Attention, ce n&#x27;est pas un bac à sable : un programme lancé dans le conteneur peut lire et modifier vos fichiers personnels. Si vous utilisiez l&#x27;ancienne version, distrobox migrate --all convertit vos conteneurs, et le fichier .distroboxrc n&#x27;est plus exécuté comme un script, il faut donc écrire les chemins complets. <small>(<a href="https://korben.info/distrobox-linux-dans-terminal-linux.html" target="_blank" rel="noopener">Korben</a>)</small></li><li><strong>Detour, un client SSH libre qui synchronise vos serveurs par Git chiffré</strong> : Detour est un nouveau client SSH libre, disponible sous Linux, macOS et Windows, avec transfert de fichiers SFTP et tunnels SSH. Il se présente comme une alternative open source à Termius, un client SSH commercial très répandu. Sa particularité : il synchronise hôtes, clés SSH et mots de passe via un dépôt Git de votre choix, ou un dossier partagé par Syncthing (un outil de synchronisation de dossiers) ou un partage SMB.<br>Toutes les données synchronisées sont chiffrées de bout en bout et signées à chaque modification. Les noms d&#x27;hôtes, adresses IP et identifiants sont chiffrés avant d&#x27;atteindre le stockage, donc l&#x27;hébergeur ne peut pas les lire. Pas besoin de compte ni de serveur dédié. Detour importe aussi votre fichier ~/.ssh/config existant. <small>(<a href="https://linuxiac.com/meet-detour-a-new-open-source-ssh-client-with-encrypted-git-sync/" target="_blank" rel="noopener">Linuxiac</a>)</small></li></ul>
+<h2>🛡️ Cyber</h2>
+<ul><li><strong>Coinbase confirme une exploitation le jour de Noël, avec des retraits estimés entre 80 et plus de 86 millions de dollars</strong> : Coinbase, une plateforme d&#x27;échange de cryptomonnaies, a confirmé avoir été victime d&#x27;une exploitation le jour de Noël. Des chercheurs ont repéré des retraits suspects estimés entre 80 millions de dollars et plus de 86 millions de dollars, surtout en USDC, un stablecoin (une cryptomonnaie indexée sur le dollar), depuis une quarantaine de portefeuilles. Coinbase parle d&#x27;une petite somme de trésorerie d&#x27;entreprise prise, sans accès aux comptes ni aux systèmes, et assure qu&#x27;aucun fonds client n&#x27;est touché.<br>Selon Coinbase, la faille touchait le traitement des dépôts, c&#x27;est-à-dire la façon dont la plateforme enregistre l&#x27;argent qui arrive sur ses comptes. Le bug a été corrigé et l&#x27;entreprise poursuit les responsables. Coinbase n&#x27;a pas précisé le montant exact volé ni si les retraits sont liés à ce bug. Un chercheur indique par ailleurs que 604 095 dollars en USDC ont été envoyés vers Bybit, une autre plateforme d&#x27;échange, et qu&#x27;il a coordonné avec elle le gel des fonds. <small>(<a href="https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/" target="_blank" rel="noopener">BleepingComputer</a>)</small></li><li><strong>Blackboard coupe sa plateforme de cours dans le monde entier</strong> : Blackboard, la plateforme de cours en ligne utilisée par les universités, a été mise hors ligne dans le monde entier le samedi 26 décembre, le temps d&#x27;enquêter sur un incident de sécurité. Les étudiants n&#x27;ont plus accès aux supports de cours qui y sont stockés. En Belgique, ceux de KU Leuven, d&#x27;Anvers et d&#x27;Hasselt sont touchés pendant leur semaine d&#x27;étude, juste avant les examens. <small>(<a href="https://databreaches.net/2026/12/26/blackboard-takes-its-learning-platform-offline-worldwide-over-security-incident-cutting-off-universities/" target="_blank" rel="noopener">DataBreaches.net</a>)</small></li><li><strong>ZeroTier piraté : faut-il recréer vos réseaux VPN ?</strong> : ZeroTier, un outil qui crée un réseau privé maillé entre vos machines, a annoncé une intrusion détectée le 21 décembre. L&#x27;attaquant aurait eu accès aux systèmes de l&#x27;éditeur du 18 au 22 décembre, et potentiellement aux clés qui gèrent les contrôleurs des réseaux hébergés par ZeroTier. Avec ces clés, un intrus pourrait modifier un réseau et y faire entrer un appareil qui serait alors considéré comme de confiance. L&#x27;éditeur n&#x27;a aucune preuve que ces clés ont été consultées.<br>ZeroTier a renouvelé toutes ses clés, mais un réseau existant reste lié à l&#x27;ancienne, car son identifiant contient l&#x27;adresse du contrôleur. Il faut donc recréer le réseau, migrer chaque appareil, réinitialiser le MFA (l&#x27;authentification à deux facteurs) et changer son mot de passe. Les noms, e-mails des administrateurs et données de facturation ont aussi pu être consultés. Les contrôleurs auto-hébergés ne sont pas concernés. <small>(<a href="https://www.it-connect.fr/zerotier-piratage-cles-controleur/" target="_blank" rel="noopener">IT-Connect</a>)</small></li><li><strong>Orlando Health paralysé par ARTEX, un outil d&#x27;attaque piloté par IA</strong> : Orlando Health, un réseau de santé floridien, a confirmé que ses perturbations venaient d&#x27;une attaque menée avec ARTEX, un outil d&#x27;intrusion piloté par IA publié en open source en juillet. Dès le soir du 20 décembre, l&#x27;établissement a coupé certains systèmes informatiques. Les urgences restent ouvertes, mais le personnel travaille avec du papier et des stylos, et la remise en service pourrait prendre de quelques jours à plusieurs semaines. Epic, l&#x27;éditeur du dossier patient électronique, a fourni des ordinateurs portables pour aider.<br>ARTEX enchaîne automatiquement les étapes d&#x27;une attaque : repérer et exploiter des failles, élever ses privilèges, puis voler des données, avec peu d&#x27;intervention humaine. Le FBI avait alerté en novembre sur plusieurs groupes qui l&#x27;utilisent contre des organisations de santé, de défense ou de finance. Orlando Health n&#x27;a pas dit comment l&#x27;attaquant est entré, ni si des données de patients ont été volées. L&#x27;hôpital dit avoir contenu l&#x27;attaque et impose des réinitialisations de mots de passe. <small>(<a href="https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/" target="_blank" rel="noopener">BleepingComputer</a>)</small></li><li><strong>Supré : un skimmer WebRTC a pu voler les cartes de plus de 32 000 clients</strong> : Le détaillant australien de mode Supré a reconnu que plus de 32 000 clients ont pu voir leurs numéros de carte bancaire volés. Un skimmer, un script malveillant glissé dans la page de paiement, était actif du 10 novembre au 24 décembre, date à laquelle il a été retiré. L&#x27;attaque est attribuée au groupe KghRtc, aussi appelé QuickFetch, dans une vague de skimmers qui visent les boutiques en ligne.<br>Le script ne vient pas directement du site : il est glissé par des scripts tiers, comme des widgets d&#x27;accessibilité, des bannières de consentement ou des CDN publics, ces serveurs qui distribuent des bibliothèques partagées. Une fois sur la page, il ouvre une session WebRTC, la technologie des appels vidéo du navigateur, pour recevoir le script voleur par morceaux. Les données de carte sont chiffrées en RSA-1024 et renvoyées par ce même canal, si bien qu&#x27;elles n&#x27;apparaissent pas dans les journaux web classiques. <small>(<a href="https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html" target="_blank" rel="noopener">The Hacker News</a>)</small></li></ul>
+<h2>🎯 Focus RaaS</h2>
+<p>Rien de neuf aujourd'hui.</p>
+<h2>🧠 Le concept du jour</h2>
+<h3>Swap et mémoire virtuelle</h3>
+<p>Chaque programme croit disposer d&#x27;une mémoire à lui, continue et privée. C&#x27;est la mémoire virtuelle : le système donne à chaque processus des adresses virtuelles, que le processeur traduit en adresses physiques réelles grâce à une table des pages. La mémoire est découpée en pages de taille fixe, souvent 4 Ko. Une page n&#x27;a pas besoin d&#x27;être en RAM pour exister : si elle n&#x27;est pas utilisée, elle peut rester ailleurs. Quand un programme accède à une page absente, le processeur déclenche un défaut de page et le noyau la recharge. Ce mécanisme isole aussi les processus, car un programme ne peut pas lire la mémoire d&#x27;un autre.</p>
+<p>Le swap est la zone du disque où le noyau place les pages peu utilisées quand la RAM est pleine. Sous Linux, c&#x27;est une partition dédiée ou un fichier de swap. Exemple : vous ouvrez un navigateur avec beaucoup d&#x27;onglets et un éditeur de code, puis lancez une compilation. La RAM se remplit, et le noyau écrit sur le disque les pages d&#x27;un onglet oublié. Quand vous y revenez, il les relit, avec un léger délai. Le swap évite un arrêt brutal (out of memory), mais il est bien plus lent que la RAM : s&#x27;il tourne en continu, la machine ralentit fortement. On vérifie son état avec la commande free.</p>
+<!--/corps-->
+<script>
+(function () {
+  var barre = document.getElementById("audio");
+  var synth = window.speechSynthesis;
+  if (!synth || !window.SpeechSynthesisUtterance) {
+    barre.textContent = "Lecture audio non disponible sur ce navigateur";
+    return;
+  }
+  var bLire = document.getElementById("audio-lire");
+  var bStop = document.getElementById("audio-stop");
+  var vitesse = document.getElementById("audio-vitesse");
+  var msg = document.getElementById("audio-msg");
+  var echecs = 0;
+  var ICO = {
+    lire: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>'
+  };
+  function libelle(icone, texte) { bLire.innerHTML = ICO[icone] + "<span>" + texte + "</span>"; }
+  var morceaux = [], i = 0, etat = "stop", courant = null, voix = null, verrou = null;
+
+  // on enlève les émojis et les points médians, la voix les lirait mal
+  function net(t) {
+    return t.replace(/\p{Extended_Pictographic}|\uFE0F/gu, "").replace(/\s*·\s*/g, ", ").replace(/\s+/g, " ").trim();
+  }
+
+  // texte d'un élément sans les <small> (sources, avertissements)
+  function texte(el) {
+    var c = el.cloneNode(true);
+    c.querySelectorAll("small").forEach(function (x) { x.remove(); });
+    c.querySelectorAll("br").forEach(function (b) { b.replaceWith(" "); });
+    return net(c.textContent);
+  }
+
+  // morceaux courts, chrome coupe les longues phrases
+  function decouper(t) {
+    var res = [];
+    t.replace(/([.!?])\s+/g, "$1|").split("|").forEach(function (ph) {
+      while (ph.length > 200) {
+        var k = ph.lastIndexOf(", ", 199) + 1;
+        if (k < 80) {
+          // coupe sur un espace, jamais au milieu d'un nombre comme 1 000
+          k = 200;
+          while (k > 50 && !(ph[k] === " " && !(/\d/.test(ph[k - 1]) && /\d/.test(ph[k + 1])))) k--;
+          if (k <= 50) k = 200;
+        }
+        res.push(ph.slice(0, k));
+        ph = ph.slice(k).trim();
+      }
+      if (ph) res.push(ph);
+    });
+    return res;
+  }
+
+  function ajouter(titre, corps) {
+    if (!/[.!?]$/.test(titre)) titre += ".";
+    morceaux.push(titre);
+    decouper(corps).forEach(function (m) { morceaux.push(m); });
+  }
+
+  // titre + contenu de chaque article, dans l'ordre de la page
+  function collecter() {
+    morceaux = [];
+    document.querySelectorAll("li, h3").forEach(function (el) {
+      if (el.tagName === "LI") {
+        var fort = el.querySelector("strong");
+        if (!fort) return;
+        var titre = net(fort.textContent);
+        var c = el.cloneNode(true);
+        c.querySelector("strong").remove();
+        ajouter(titre, texte(c).replace(/^[:\s]+/, ""));
+      } else {
+        var corps = [], s = el.nextElementSibling;
+        while (s && s.tagName === "P") {
+          corps.push(texte(s));
+          s = s.nextElementSibling;
+        }
+        ajouter(net(el.textContent), corps.join(" ").trim());
+      }
+    });
+  }
+
+  function choisirVoix() {
+    var vs = synth.getVoices().filter(function (v) { return /^fr/i.test(v.lang); });
+    voix = vs.filter(function (v) { return /^fr[-_]FR/i.test(v.lang); })[0] || vs[0] || null;
+  }
+  choisirVoix();
+  synth.addEventListener("voiceschanged", choisirVoix);
+
+  function dire() {
+    if (etat !== "lecture") return;
+    if (i >= morceaux.length) { arreter(); return; }
+    var u = new SpeechSynthesisUtterance(morceaux[i]);
+    u.lang = "fr-FR";
+    if (voix) u.voice = voix;
+    u.rate = parseFloat(vitesse.value);
+    u.onstart = function () { echecs = 0; msg.textContent = ""; };
+    u.onend = function () { if (u === courant) { i++; dire(); } };
+    u.onerror = function (e) {
+      if (u !== courant || e.error === "canceled" || e.error === "interrupted") return;
+      // trois échecs de suite = pas de voix utilisable, on arrête au lieu de défiler en silence
+      echecs++;
+      if (echecs >= 3) {
+        arreter();
+        msg.textContent = "Aucune voix disponible sur ce navigateur";
+        return;
+      }
+      i++; dire();
+    };
+    courant = u;
+    synth.speak(u);
+  }
+
+  // empêche l'écran du téléphone de se verrouiller, sinon la lecture s'arrête
+  function garderEveille() {
+    if (!navigator.wakeLock || verrou) return;
+    navigator.wakeLock.request("screen").then(function (w) {
+      verrou = w;
+      w.addEventListener("release", function () { verrou = null; });
+    }).catch(function () {});
+  }
+  function lacher() {
+    if (verrou) { verrou.release().catch(function () {}); verrou = null; }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && etat === "lecture") garderEveille();
+  });
+
+  function arreter() {
+    echecs = 0;
+    etat = "stop"; i = 0; courant = null;
+    synth.cancel();
+    lacher();
+    libelle("lire", "Lire");
+  }
+
+  bLire.onclick = function () {
+    if (etat === "lecture") {
+      // pause = on coupe, la reprise recommence au morceau en cours
+      etat = "pause"; courant = null;
+      synth.cancel();
+      lacher();
+      libelle("lire", "Reprendre");
+    } else {
+      if (etat === "stop") { collecter(); i = 0; msg.textContent = ""; }
+      etat = "lecture";
+      libelle("pause", "Pause");
+      garderEveille();
+      synth.cancel();
+      dire();
+    }
+  };
+  bStop.onclick = arreter;
+  vitesse.onchange = function () {
+    if (etat === "lecture") { courant = null; synth.cancel(); dire(); }
+  };
+  window.addEventListener("pagehide", function () { synth.cancel(); });
+})();
+</script>
+</body></html>
