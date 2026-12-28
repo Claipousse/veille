@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{max-width:720px;margin:2em auto;padding:0 1em;font:17px/1.6 system-ui,sans-serif;color:#222;background:#fafafa}
+h1{font-size:1.6em}h2{margin-top:2em;border-bottom:1px solid #ccc}a{color:#0b5cad}small{color:#666}
+.info{margin-bottom:0}.info+h2{margin-top:.5em}
+@media(prefers-color-scheme:dark){body{background:#1b1b1b;color:#ddd}a{color:#7ab4f5}small{color:#999}}
+#audio{--fg:#222;--bg:#fafafa;--ligne:#bbb;position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin:0;padding:.6em 0;background:var(--bg)}
+#audio button,#audio select{display:inline-flex;align-items:center;gap:.45em;font:inherit;font-size:.9em;line-height:1;color:var(--fg);background:transparent;border:1px solid var(--ligne);border-radius:999px;padding:.6em 1.1em;cursor:pointer;transition:background .15s,color .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+#audio select{appearance:none;-webkit-appearance:none;padding-right:1.1em;text-align:center}
+#audio button:hover,#audio select:hover{border-color:var(--fg)}
+#audio button:active{background:var(--fg);color:var(--bg)}
+#audio button:focus-visible,#audio select:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+#audio-lire{min-width:7.5em;justify-content:center}
+@media(prefers-color-scheme:dark){#audio{--fg:#ddd;--bg:#1b1b1b;--ligne:#555}}
+</style>
+<title>Journal du lundi 28 décembre 2026</title>
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml"></head><body>
+<p><small><a href="../decembre-2026/2026-12-27.html">← journal précédent</a></small></p>
+<h1>Journal du lundi 28 décembre 2026</h1>
+<p id="audio"><button id="audio-lire" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span>Lire</span></button><button id="audio-stop" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1" fill="currentColor"/></svg><span>Stop</span></button><select id="audio-vitesse" aria-label="Vitesse de lecture"><option value="1">1x</option><option value="1.25">1,25x</option><option value="1.5">1,5x</option><option value="1.75">1,75x</option></select><small id="audio-msg" role="status"></small></p>
+<!--corps-->
+<p class="info"><em>144 articles collectés, 144 triés par Haiku, 12 retenus (les plus pertinents et intéressants), environ 9 min de lecture<br>Pour accéder aux anciens journaux ou au flux RSS, vous pouvez trouver ça sur <a href="https://github.com/Claipousse/veille" target="_blank" rel="noopener">github</a> :)</em></p>
+<h2>💻 Tech</h2>
+<ul><li><strong>Claude Desktop installe une machine virtuelle Ubuntu de près de 20 gigaoctets</strong> : Giorgio Natili a découvert, dans le dossier de Claude Desktop sur macOS, plus de 23,6 gigaoctets de données. Environ 19 gigaoctets correspondent à une machine virtuelle Ubuntu 22.04 LTS, une distribution Linux téléchargée à l&#x27;avance pour le mode Cowork, où l&#x27;assistant travaille dans un poste persistant. Cette VM tourne en local sous l&#x27;hyperviseur de macOS, et non dans un bac à sable distant ni dans un conteneur.<br>Quatre couches d&#x27;isolement protègent cette machine, et le trafic sortant n&#x27;est autorisé que vers l&#x27;API d&#x27;Anthropic, PyPI et npm. Les fichiers réellement produits par l&#x27;utilisateur ne pèsent qu&#x27;une petite fraction de l&#x27;espace, le reste étant des paquets réinstallables. Supprimer l&#x27;image libère de la place, mais elle est reconstruite à la tâche suivante, et elle est plus volumineuse qu&#x27;avant. <small>(<a href="https://www.infoq.com/news/2026/12/claude-local-machine/" target="_blank" rel="noopener">InfoQ</a>)</small></li><li><strong>Asahi Linux avance sur les Mac M5 et M3</strong> : Le projet communautaire Asahi Linux, qui adapte Linux aux Mac à puce Apple Silicon (les puces maison d&#x27;Apple), publie son rapport après la sortie de Linux 7.4. Les Mac M5 entrent dans le noyau grâce aux Device Trees (fichiers qui décrivent le matériel au noyau), mais seul l&#x27;affichage du manchot au démarrage fonctionne pour l&#x27;instant. Sur les M3, les machines virtuelles accélérées avec KVM, l&#x27;hyperviseur intégré au noyau, fonctionnent désormais. L&#x27;audio passe à 96 kHz sur les haut-parleurs et 192 kHz sur la prise casque.<br>Les VM plantaient parce que les puces d&#x27;Apple annoncent des fonctions Arm qu&#x27;elles ne gèrent pas réellement. Pour l&#x27;audio à 96 kHz, le composant TAS2770 de Texas Instruments émettait sur le mauvais front d&#x27;horloge, ce qui remplissait les mesures de capteurs de 1 et faisait planter le service de protection des haut-parleurs. Le correctif est dans Linux 7.4. <small>(<a href="https://www.it-connect.fr/asahi-linux-mac-m5-noyau-linux-7-5/" target="_blank" rel="noopener">IT-Connect</a>, <a href="https://linuxiac.com/asahi-linux-gets-linux-booting-on-apple-m5-macs/" target="_blank" rel="noopener">Linuxiac</a>, <a href="https://asahilinux.org/2026/12/progress-report-7-4/" target="_blank" rel="noopener">Hacker News 300+</a>)</small></li><li><strong>Blood, un langage système pensé pour les agents IA</strong> : Anomaly, l&#x27;équipe qui a créé l&#x27;agent de codage OpenCode, a publié Blood, un langage système open source qui vise le même terrain que Rust. La première version publique est disponible sur GitHub depuis le 22 décembre. Il produit des exécutables natifs et gère la mémoire à la compilation, sans ramasse-miettes (le mécanisme qui libère la mémoire pendant l&#x27;exécution). Le projet part d&#x27;un constat : les agents IA écrivent vite, mais attendent ensuite la compilation et les tests.<br>Le compilateur, écrit d&#x27;abord en Rust, a été réécrit en Blood. Pour aller vite, blood check ne revérifie que les fonctions modifiées, et blood test applique le même principe aux tests. Anomaly annonce environ 0,2 seconde pour contrôler une modification d&#x27;une ligne dans un code de 3,6 millions de lignes. Le langage reste en pré-alpha : la protection de la mémoire est incomplète et le chiffrement n&#x27;a pas été audité. <small>(<a href="https://www.it-connect.fr/blood-langage-programmation-opencode/" target="_blank" rel="noopener">IT-Connect</a>)</small></li><li><strong>Bend 2 : un langage qui se compile sur CPU et GPU, avec des preuves formelles</strong> : Victor Taelin a présenté Bend 2 lors d&#x27;un meetup autour de Lean, l&#x27;assistant de preuve qui vérifie mathématiquement des programmes. Bend ressemble à Python, parallélise automatiquement et se compile en code machine ou en noyaux GPU, sans threads ni CUDA (l&#x27;interface de programmation GPU de Nvidia). Sur un benchmark de 16 programmes, il affiche en moyenne 3,62 secondes, contre 2,78 pour C et 7,33 pour TypeScript, selon son auteur.<br>L&#x27;autre promesse concerne le code écrit par IA : l&#x27;humain écrit les invariants dans LAWS.bend, l&#x27;agent fournit les preuves dans PROOF.bend, et le compilateur refuse toute modification qui casse une règle. Mais le compilateur est en grande partie écrit par IA en TypeScript, et les générateurs de code ne sont pas vérifiés formellement. Un testeur a vu un agent contourner une règle en changeant les contrôles de déplacement plutôt que le comportement. <small>(<a href="https://www.infoq.com/news/2026/12/bend-formal-autoresearch-loops/" target="_blank" rel="noopener">InfoQ</a>)</small></li><li><strong>Android CLI et Android skills : des agents IA mieux outillés pour Android</strong> : Google a étendu l&#x27;Android CLI, une interface en ligne de commande conçue pour que des agents IA utilisent la chaîne d&#x27;outils Android sans environnement de développement ni émulateur. Elle peut exporter en PNG les aperçus Jetpack Compose (la bibliothèque de Google pour construire les interfaces), récupérer les plantages de production via Firebase Crashlytics, piloter un appareil physique et analyser des APK ou des AAB. Le plugin est disponible pour Claude Code, Codex et Antigravity.<br>Les skills, des guides officiels évalués par Google, couvrent désormais les permissions, l&#x27;optimisation de Compose ou la migration iOS vers Android. L&#x27;intérêt est concret : un agent qui ne fait que compiler ne sait pas si l&#x27;écran ressemble à la maquette, alors qu&#x27;un aperçu rendu le lui permet. Google rappelle qu&#x27;une image doit être dessinée en environ huit millisecondes, sinon elle saute. <small>(<a href="https://www.infoq.com/news/2026/12/android-cli-skills-updates/" target="_blank" rel="noopener">InfoQ</a>)</small></li><li><strong>Home Assistant publie son installateur officiel multiplateforme</strong> : Home Assistant, la plateforme libre de domotique, dispose d&#x27;un installateur graphique gratuit pour Linux, Windows et macOS, dans sa version 1.0. Il télécharge l&#x27;image Home Assistant OS adaptée au matériel, l&#x27;écrit sur une carte SD ou une clé USB, puis repère l&#x27;installation sur le réseau local. Il peut aussi créer une VM sur un serveur Proxmox, un hyperviseur libre, ou sur un Mac via UTM.<br>L&#x27;idée remonte à mai 2020, sous forme de prototype basé sur Raspberry Pi Imager, abandonné puis repris fin décembre 2025 avec l&#x27;aide de l&#x27;IA. Désormais, l&#x27;image inclut Home Assistant, ce qui évite une vingtaine de minutes d&#x27;attente au premier démarrage. L&#x27;installateur ne sert qu&#x27;aux installations neuves : il ne migre ni ne met à jour une installation existante. <small>(<a href="https://linuxiac.com/home-assistant-gets-an-official-cross-platform-installer/" target="_blank" rel="noopener">Linuxiac</a>)</small></li><li><strong>dav1d 1.6 décode l&#x27;AV1 plus vite sur les processeurs à nombreux cœurs</strong> : dav1d, le décodeur AV1 de VideoLAN utilisé dans VLC, FFmpeg et les navigateurs, passe en version 1.6.0. Sur une vidéo 1080p décodée avec 64 threads (fils d&#x27;exécution), il est jusqu&#x27;à 40 % plus rapide que la 1.5.5, et jusqu&#x27;à 17 % moins gourmand en mémoire. Avec quatre ou huit threads, le gain est de 2 à 3 %.<br>Le gain vient surtout d&#x27;un nouveau planificateur de threads, qui ne réveille les threads de travail que lorsqu&#x27;il y a du travail. Il provoque vingt fois moins de changements de contexte à 64 threads, ces basculements coûteux du processeur d&#x27;une tâche à l&#x27;autre. Un stockage plus compact des informations de blocs vidéo réduit de 75 % la taille du buffer. Les routines AVX2 du grain de film sont deux à trois fois plus rapides sur x86. <small>(<a href="https://linuxiac.com/videolan-releases-dav1d-1-6-with-faster-av1-decoding/" target="_blank" rel="noopener">Linuxiac</a>)</small></li></ul>
+<h2>🛡️ Cyber</h2>
+<ul><li><strong>Faille SMB dans Windows (CVE-2026-126983) : pas encore de correctif</strong> : SMB est le protocole de partage de fichiers de Windows, et sa signature est censée garantir que personne n&#x27;a modifié les échanges. La faille CVE-2026-126983, un identifiant officiel de vulnérabilité, permet de la falsifier sur Windows 11 (de la version 23H2 à la 26H2) et sur Windows Server 2022 et 2025. Un attaquant capable d&#x27;intercepter le trafic peut lire, modifier ou supprimer des fichiers partagés sans compte sur le serveur. Microsoft n&#x27;a connaissance d&#x27;aucune attaque, mais un exploit de démonstration circule sur GitHub.<br>Tout vient de SMB Multichannel, qui ouvre plusieurs connexions pour une même session. Quand une connexion s&#x27;ajoute, les messages repartent de zéro, si bien que deux messages différents portent le même numéro et la même clé de signature. L&#x27;algorithme AES-GMAC calcule son nonce (une valeur à usage unique) à partir de ce numéro, et en comparant les signatures, un attaquant peut en déduire de quoi signer ses propres messages. Samba a retiré AES-GMAC, et Microsoft n&#x27;a pas donné de date de correctif avant le Patch Tuesday du 12 janvier 2027. <small>(<a href="https://www.it-connect.fr/faille-smb-windows-cve-2026-126983/" target="_blank" rel="noopener">IT-Connect</a>)</small></li><li><strong>MongoDB Ops Manager : une faille critique permet de prendre le contrôle de l&#x27;administrateur</strong> : MongoDB Ops Manager, la console qui gère des bases MongoDB sur ses propres serveurs, est touchée par la CVE-2026-155101, notée 9,3 sur 10. Elle s&#x27;exploite à distance, sans aucun compte, et des exploits circulent déjà sur GitHub depuis le 23 décembre. Les versions 8.0.0 à 8.0.28 et 9.0.0 à 9.0.2 sont vulnérables, et les correctifs sont 8.0.29 et 9.0.3. MongoDB Atlas, son offre cloud, n&#x27;est pas concernée.<br>La console compare les noms d&#x27;utilisateur de deux façons. Un caractère Unicode comme le « ı » (i sans point) devient un « I » une fois en majuscules. À l&#x27;inscription, deux noms de ce type sont différents, mais à la vérification du jeton de réinitialisation, ils sont considérés identiques. L&#x27;attaquant crée donc un compte jumeau, demande sa réinitialisation, puis utilise le jeton pour changer le mot de passe du Global Owner, le rôle le plus privilégié. L&#x27;attaque suppose que l&#x27;inscription libre soit activée, ce qui est le cas par défaut. <small>(<a href="https://www.it-connect.fr/faille-mongodb-ops-manager-cve-2026-155101/" target="_blank" rel="noopener">IT-Connect</a>)</small></li><li><strong>Vodafone : des coordonnées bancaires de clients britanniques exposées</strong> : Vodafone, l&#x27;opérateur de téléphonie britannique, confirme une intrusion découverte le 22 décembre dans ses systèmes au Royaume-Uni. Moins de 25 000 clients sont concernés. Les données peuvent inclure adresses e-mail et coordonnées, numéros de compte bancaire, codes de tri et une partie des numéros de carte. Vodafone assure que les codes PIN, les identifiants de banque en ligne et les mots de passe ne sont pas touchés.<br>Les systèmes concernés ont été mis hors ligne dès la découverte, et aucune activité suspecte n&#x27;a été détectée depuis. Vodafone a prévenu les autorités britanniques et le régulateur ICO, et invite ses clients à suivre ses conseils contre la fraude. L&#x27;entreprise n&#x27;a pas dit comment les attaquants sont entrés, ni si les données ont été copiées. Les services de communication ne sont pas affectés. <small>(<a href="https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/" target="_blank" rel="noopener">BleepingComputer</a>)</small></li><li><strong>Springer Nature : des plateformes scientifiques coupées dans le monde entier</strong> : L&#x27;éditeur scientifique Springer Nature a mis plusieurs plateformes numériques hors ligne après un incident de cybersécurité. L&#x27;accès aux publications, le dépôt de manuscrits et l&#x27;évaluation par les pairs sont perturbés dans le monde entier. L&#x27;éditeur travaille avec des spécialistes externes pour évaluer l&#x27;étendue de l&#x27;incident. <small>(<a href="https://databreaches.net/2026/12/27/cyberattack-disrupts-access-to-springer-nature-publications-worldwide/" target="_blank" rel="noopener">DataBreaches.net</a>)</small></li><li><strong>Un ingénieur d&#x27;Anthropic confirme avoir placé un trojan dans Claude Desktop</strong> : Un message publié sur X et relayé par Hacker News affirme qu&#x27;un ingénieur d&#x27;Anthropic, l&#x27;entreprise qui développe Claude, confirme avoir placé un trojan, c&#x27;est-à-dire un logiciel malveillant caché dans un programme légitime, dans Claude Desktop, l&#x27;application de bureau de Claude. Le contenu disponible se limite à ce message et aux commentaires de la discussion. Le sujet a suscité un vif débat sur la confiance accordée aux outils d&#x27;IA installés localement. <small>(<a href="https://twitter.com/addyosmani/status/2137276318526148657" target="_blank" rel="noopener">Hacker News 300+</a>)</small></li></ul>
+<h2>🎯 Focus RaaS</h2>
+<p>Rien de neuf aujourd'hui.</p>
+<h2>🧠 Le concept du jour</h2>
+<h3>Systèmes de fichiers : ext4, btrfs et ZFS</h3>
+<p>Un système de fichiers est la couche qui organise les données sur un disque : il décide où vont les fichiers, comment on retrouve leur nom, leurs droits et leur taille, et ce qui se passe si une écriture est interrompue par une coupure de courant. Sous Linux, ext4 est le choix historique par défaut : simple et robuste, il tient un journal (une sorte de cahier où sont notées les opérations en cours) pour réparer rapidement les incohérences après un arrêt brutal. En revanche, il ne sait pas faire de copies instantanées ni vérifier l&#x27;intégrité de chaque bloc. Pour connaître le type de chaque partition, la commande df -T ou lsblk -f suffit.</p>
+<p>btrfs et ZFS adoptent la copie sur écriture : une modification n&#x27;écrase jamais l&#x27;ancienne donnée, elle est écrite ailleurs, puis le pointeur est mis à jour. Cela permet des instantanés (snapshots) presque sans coût, c&#x27;est-à-dire une photo d&#x27;un dossier à un instant donné. Par exemple, avant une mise à jour, on peut lancer btrfs subvolume snapshot / /root-avant-maj, puis revenir en arrière en cas de problème. ZFS, né chez Sun Microsystems et développé aujourd&#x27;hui en OpenZFS, va plus loin : il regroupe les disques en pools, calcule une somme de contrôle pour chaque bloc afin de détecter la corruption silencieuse, et propose des variantes de RAID (plusieurs disques en redondance) comme RAID-Z. Il est plus gourmand en mémoire, et il n&#x27;est pas inclus dans le noyau Linux.</p>
+<!--/corps-->
+<script>
+(function () {
+  var barre = document.getElementById("audio");
+  var synth = window.speechSynthesis;
+  if (!synth || !window.SpeechSynthesisUtterance) {
+    barre.textContent = "Lecture audio non disponible sur ce navigateur";
+    return;
+  }
+  var bLire = document.getElementById("audio-lire");
+  var bStop = document.getElementById("audio-stop");
+  var vitesse = document.getElementById("audio-vitesse");
+  var msg = document.getElementById("audio-msg");
+  var echecs = 0;
+  var ICO = {
+    lire: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>'
+  };
+  function libelle(icone, texte) { bLire.innerHTML = ICO[icone] + "<span>" + texte + "</span>"; }
+  var morceaux = [], i = 0, etat = "stop", courant = null, voix = null, verrou = null;
+
+  // on enlève les émojis et les points médians, la voix les lirait mal
+  function net(t) {
+    return t.replace(/\p{Extended_Pictographic}|\uFE0F/gu, "").replace(/\s*·\s*/g, ", ").replace(/\s+/g, " ").trim();
+  }
+
+  // texte d'un élément sans les <small> (sources, avertissements)
+  function texte(el) {
+    var c = el.cloneNode(true);
+    c.querySelectorAll("small").forEach(function (x) { x.remove(); });
+    c.querySelectorAll("br").forEach(function (b) { b.replaceWith(" "); });
+    return net(c.textContent);
+  }
+
+  // morceaux courts, chrome coupe les longues phrases
+  function decouper(t) {
+    var res = [];
+    t.replace(/([.!?])\s+/g, "$1|").split("|").forEach(function (ph) {
+      while (ph.length > 200) {
+        var k = ph.lastIndexOf(", ", 199) + 1;
+        if (k < 80) {
+          // coupe sur un espace, jamais au milieu d'un nombre comme 1 000
+          k = 200;
+          while (k > 50 && !(ph[k] === " " && !(/\d/.test(ph[k - 1]) && /\d/.test(ph[k + 1])))) k--;
+          if (k <= 50) k = 200;
+        }
+        res.push(ph.slice(0, k));
+        ph = ph.slice(k).trim();
+      }
+      if (ph) res.push(ph);
+    });
+    return res;
+  }
+
+  function ajouter(titre, corps) {
+    if (!/[.!?]$/.test(titre)) titre += ".";
+    morceaux.push(titre);
+    decouper(corps).forEach(function (m) { morceaux.push(m); });
+  }
+
+  // titre + contenu de chaque article, dans l'ordre de la page
+  function collecter() {
+    morceaux = [];
+    document.querySelectorAll("li, h3").forEach(function (el) {
+      if (el.tagName === "LI") {
+        var fort = el.querySelector("strong");
+        if (!fort) return;
+        var titre = net(fort.textContent);
+        var c = el.cloneNode(true);
+        c.querySelector("strong").remove();
+        ajouter(titre, texte(c).replace(/^[:\s]+/, ""));
+      } else {
+        var corps = [], s = el.nextElementSibling;
+        while (s && s.tagName === "P") {
+          corps.push(texte(s));
+          s = s.nextElementSibling;
+        }
+        ajouter(net(el.textContent), corps.join(" ").trim());
+      }
+    });
+  }
+
+  function choisirVoix() {
+    var vs = synth.getVoices().filter(function (v) { return /^fr/i.test(v.lang); });
+    voix = vs.filter(function (v) { return /^fr[-_]FR/i.test(v.lang); })[0] || vs[0] || null;
+  }
+  choisirVoix();
+  synth.addEventListener("voiceschanged", choisirVoix);
+
+  function dire() {
+    if (etat !== "lecture") return;
+    if (i >= morceaux.length) { arreter(); return; }
+    var u = new SpeechSynthesisUtterance(morceaux[i]);
+    u.lang = "fr-FR";
+    if (voix) u.voice = voix;
+    u.rate = parseFloat(vitesse.value);
+    u.onstart = function () { echecs = 0; msg.textContent = ""; };
+    u.onend = function () { if (u === courant) { i++; dire(); } };
+    u.onerror = function (e) {
+      if (u !== courant || e.error === "canceled" || e.error === "interrupted") return;
+      // trois échecs de suite = pas de voix utilisable, on arrête au lieu de défiler en silence
+      echecs++;
+      if (echecs >= 3) {
+        arreter();
+        msg.textContent = "Aucune voix disponible sur ce navigateur";
+        return;
+      }
+      i++; dire();
+    };
+    courant = u;
+    synth.speak(u);
+  }
+
+  // empêche l'écran du téléphone de se verrouiller, sinon la lecture s'arrête
+  function garderEveille() {
+    if (!navigator.wakeLock || verrou) return;
+    navigator.wakeLock.request("screen").then(function (w) {
+      verrou = w;
+      w.addEventListener("release", function () { verrou = null; });
+    }).catch(function () {});
+  }
+  function lacher() {
+    if (verrou) { verrou.release().catch(function () {}); verrou = null; }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && etat === "lecture") garderEveille();
+  });
+
+  function arreter() {
+    echecs = 0;
+    etat = "stop"; i = 0; courant = null;
+    synth.cancel();
+    lacher();
+    libelle("lire", "Lire");
+  }
+
+  bLire.onclick = function () {
+    if (etat === "lecture") {
+      // pause = on coupe, la reprise recommence au morceau en cours
+      etat = "pause"; courant = null;
+      synth.cancel();
+      lacher();
+      libelle("lire", "Reprendre");
+    } else {
+      if (etat === "stop") { collecter(); i = 0; msg.textContent = ""; }
+      etat = "lecture";
+      libelle("pause", "Pause");
+      garderEveille();
+      synth.cancel();
+      dire();
+    }
+  };
+  bStop.onclick = arreter;
+  vitesse.onchange = function () {
+    if (etat === "lecture") { courant = null; synth.cancel(); dire(); }
+  };
+  window.addEventListener("pagehide", function () { synth.cancel(); });
+})();
+</script>
+</body></html>
