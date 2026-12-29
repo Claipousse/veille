@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{max-width:720px;margin:2em auto;padding:0 1em;font:17px/1.6 system-ui,sans-serif;color:#222;background:#fafafa}
+h1{font-size:1.6em}h2{margin-top:2em;border-bottom:1px solid #ccc}a{color:#0b5cad}small{color:#666}
+.info{margin-bottom:0}.info+h2{margin-top:.5em}
+@media(prefers-color-scheme:dark){body{background:#1b1b1b;color:#ddd}a{color:#7ab4f5}small{color:#999}}
+#audio{--fg:#222;--bg:#fafafa;--ligne:#bbb;position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin:0;padding:.6em 0;background:var(--bg)}
+#audio button,#audio select{display:inline-flex;align-items:center;gap:.45em;font:inherit;font-size:.9em;line-height:1;color:var(--fg);background:transparent;border:1px solid var(--ligne);border-radius:999px;padding:.6em 1.1em;cursor:pointer;transition:background .15s,color .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+#audio select{appearance:none;-webkit-appearance:none;padding-right:1.1em;text-align:center}
+#audio button:hover,#audio select:hover{border-color:var(--fg)}
+#audio button:active{background:var(--fg);color:var(--bg)}
+#audio button:focus-visible,#audio select:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+#audio-lire{min-width:7.5em;justify-content:center}
+@media(prefers-color-scheme:dark){#audio{--fg:#ddd;--bg:#1b1b1b;--ligne:#555}}
+</style>
+<title>Journal du mardi 29 décembre 2026</title>
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml"></head><body>
+<p><small><a href="../decembre-2026/2026-12-28.html">← journal précédent</a></small></p>
+<h1>Journal du mardi 29 décembre 2026</h1>
+<p id="audio"><button id="audio-lire" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span>Lire</span></button><button id="audio-stop" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1" fill="currentColor"/></svg><span>Stop</span></button><select id="audio-vitesse" aria-label="Vitesse de lecture"><option value="1">1x</option><option value="1.25">1,25x</option><option value="1.5">1,5x</option><option value="1.75">1,75x</option></select><small id="audio-msg" role="status"></small></p>
+<!--corps-->
+<p class="info"><em>172 articles collectés, 172 triés par Haiku, 13 retenus (les plus pertinents et intéressants), environ 11 min de lecture<br>Pour accéder aux anciens journaux ou au flux RSS, vous pouvez trouver ça sur <a href="https://github.com/Claipousse/veille" target="_blank" rel="noopener">github</a> :)</em></p>
+<h2>💻 Tech</h2>
+<ul><li><strong>OpenSSH 10.7 : un nombre sans précédent de correctifs et le virage post-quantique</strong> : Le lundi 28 décembre 2026, OpenSSH, le logiciel de référence des connexions SSH sécurisées, sort en version 10.7 avec un nombre de corrections de bugs jugé sans précédent. Le projet accélère aussi la transition vers la cryptographie post-quantique, conçue pour résister aux ordinateurs quantiques, face aux doutes sur la cryptographie classique. Ainsi, ssh-keygen génère désormais par défaut une clé ECDSA sur la courbe P-384, une courbe elliptique, et les signatures hybrides ML-DSA-87 sont préférées.<br>Une faille de type use-after-free, c&#x27;est-à-dire l&#x27;utilisation d&#x27;une zone mémoire déjà libérée, touche le client SSH dans un mode de multiplexage non activé par défaut, et elle est exploitable à distance. Le serveur SFTP bloque désormais par défaut l&#x27;accès à procfs, le système de fichiers qui expose les processus du noyau. Comme beaucoup de rapports viennent d&#x27;outils d&#x27;IA, les versions vont sortir plus souvent. La compression SSH sera retirée à terme, faute de correction fiable. <small>(<a href="https://lwn.net/Articles/1116736/" target="_blank" rel="noopener">LWN</a>, <a href="https://www.openssh.org/releasenotes.html" target="_blank" rel="noopener">Hacker News 300+</a>, <a href="https://linuxiac.com/openssh-10-7-released-with-an-unprecedented-number-of-bug-fixes/" target="_blank" rel="noopener">Linuxiac</a>)</small></li><li><strong>Google bride Gemini pour empêcher la casse du chiffrement</strong> : Google a commencé à déployer des garde-fous sur ses derniers modèles Gemini, Carbon et Neon, pour empêcher qu&#x27;ils servent à casser ou affaiblir des protocoles de chiffrement largement utilisés. Google a mis à jour sa politique d&#x27;usage interdit, après des mesures similaires d&#x27;OpenAI et d&#x27;Anthropic. La raison invoquée : des progrès de la cryptanalyse, l&#x27;étude des attaques contre le chiffrement, suggèrent que certains schémas ne résistent pas aussi bien qu&#x27;on le pensait face à une IA ou à un ordinateur quantique.<br>Les garde-fous visent les demandes qui chercheraient à affaiblir les hypothèses mathématiques sur lesquelles repose le chiffrement, c&#x27;est-à-dire les problèmes dont la difficulté le protège. Les usages défensifs restent autorisés : porter du code vers la cryptographie post-quantique, sécuriser un logiciel avec des bibliothèques cryptographiques, faire des revues de sécurité ou étudier la cryptanalyse à des fins pédagogiques. Google reconnaît que des refus abusifs peuvent arriver et affine ses filtres. <small>(<a href="https://cyberscoop.com/google-gemini-carbon-neon-cryptography-guardrails-pqc/" target="_blank" rel="noopener">CyberScoop</a>, <a href="https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html" target="_blank" rel="noopener">The Hacker News</a>)</small></li><li><strong>Rsync 3.5.3 : deux failles de contrôle d&#x27;accès et des pertes de données corrigées</strong> : Rsync 3.5.3, l&#x27;outil de synchronisation et de copie de fichiers en ligne de commande, sort avec des correctifs de sécurité et de nombreuses corrections de pertes de données. Deux failles de gravité moyenne touchent le démon rsync, son service réseau : CVE-2026-155834 permet de contourner les restrictions en changeant la casse du nom d&#x27;utilisateur sur les systèmes insensibles à la casse, et CVE-2026-155835 vérifie les groupes du mauvais compte quand plusieurs comptes partagent le même UID, l&#x27;identifiant numérique d&#x27;un utilisateur.<br>Combiner --append ou --append-verify avec --sparse pouvait remplacer un contenu existant par un trou creux, et --inplace avec --backup pouvait écraser la source même si la sauvegarde échouait. Désormais, une copie partielle renvoie le code de sortie 23. Une régression de performance liée à --link-dest, très utilisée pour les sauvegardes incrémentales, est corrigée, et la version ajoute des sommes de contrôle SHA-256 et SHA3. <small>(<a href="https://linuxiac.com/rsync-3-5-3-released-with-security-fixes-sha-3-checksum-support/" target="_blank" rel="noopener">Linuxiac</a>)</small></li><li><strong>AWS exclut les nouvelles puces GPU des remises contractuelles</strong> : AWS, la plateforme cloud d&#x27;Amazon, a ajouté à la liste des services exclus des remises de ses contrats privés deux offres de réservation de capacité GPU : Amazon EC2 Capacity Blocks et SageMaker Flexible Training Plans, utilisés pour entraîner des modèles d&#x27;IA. Selon la chronique du Register, ces ajouts sont intervenus le 28 décembre 2026, alors que les instances Vera Rubin de Nvidia ont été lancées le 1er décembre 2026. Ces services restent comptés dans l&#x27;engagement de dépense du client, mais ne bénéficient plus de la remise négociée.<br>Le contrat type prévoit qu&#x27;AWS ne peut ajouter un service à cette liste que dans les 30 jours suivant sa disponibilité générale, et le 28 décembre tombe 27 jours après ce lancement. Pour un UltraServer à 2 082,96 dollars de l&#x27;heure en Virginie, une remise hypothétique de 15 % représenterait 52 500 dollars par semaine. Le chroniqueur conseille aux clients de négocier explicitement les futures générations de puces. <small>(<a href="https://www.theregister.com/columnists/2026/12/29/aws-has-a-new-way-to-hike-prices-and-gpus-may-just-be-the-beginning/5318535" target="_blank" rel="noopener">The Register</a>)</small></li><li><strong>Gitea 29 : plus de 150 correctifs de sécurité et files de fusion</strong> : Gitea 29, la forge Git auto-hébergée, sort avec plus de 150 correctifs de sécurité. Les développeurs recommandent une mise à jour rapide, mais retiennent les détails pendant environ deux semaines pour laisser le temps aux administrateurs. Parmi les nouveautés, une branche protégée peut exiger une file de fusion : une demande de fusion est testée avec celles qui la précèdent, puis intégrée si les vérifications passent, et retirée automatiquement en cas d&#x27;échec ou de conflit.<br>Les releases immuables figent désormais le tag, la cible et les fichiers joints, et un nom de tag ne peut plus être réutilisé. Les jetons d&#x27;accès passés dans l&#x27;URL sont ignorés par défaut pour éviter qu&#x27;ils n&#x27;apparaissent dans les journaux du serveur. Gitea 29 exige Git 2.43 ou plus récent, à l&#x27;exception de la version 2.43.1, touchée par un bogue. Des jetons OIDC de courte durée, un standard d&#x27;authentification, permettent aux workflows de se connecter à AWS ou Azure sans stocker d&#x27;identifiants permanents. <small>(<a href="https://linuxiac.com/gitea-29-released-with-over-150-security-fixes-merge-queues/" target="_blank" rel="noopener">Linuxiac</a>)</small></li><li><strong>SecNumCloud : 75 millions d&#x27;euros pour des services cloud et d&#x27;IA de confiance</strong> : L&#x27;État finance à hauteur de 75 millions d&#x27;euros l&#x27;enrichissement des services cloud qualifiés SecNumCloud, le référentiel de sécurité de l&#x27;ANSSI, l&#x27;agence nationale de la sécurité des systèmes d&#x27;information, ainsi que le développement de services d&#x27;IA. Le programme France 2030, géré par Bpifrance, a retenu trois lauréats : OVHcloud seul pour CELERES2025, Cloud Temple avec Thales, Vates, le CEA et Bull pour CESAR NG, et Scaleway avec l&#x27;Inria pour HYPERSCALEWAY2.<br>Ces projets couvrent l&#x27;analyse de données, la gestion des identités (IAM, qui contrôle qui accède à quoi), la cybersécurité et la chaîne MLOps, c&#x27;est-à-dire les outils qui mettent un modèle d&#x27;IA en production. Le gouvernement veut offrir aux administrations une alternative aux hyperscalers américains, avec une approche sélective : peu de projets, mais des montants importants. Les lauréats avaient été annoncés le 7 décembre 2026. <small>(<a href="https://www.lemagit.fr/actualites/366656165/SecNumCloud-France-2030-met-75-millions-pour-developper-les-services-dIA" target="_blank" rel="noopener">LeMagIT</a>)</small></li><li><strong>Les pages de manuel Linux en pause faute de financement</strong> : Alejandro Colomar, mainteneur des pages de manuel Linux (man-pages), annonce qu&#x27;il ne peut plus financer ce travail. Il suspend donc, pour une durée indéterminée, le projet man-pages ainsi que le projet shadow, la suite d&#x27;outils de gestion des comptes Unix. Il espère qu&#x27;un nouveau soutien permettra de reprendre ces travaux essentiels. <small>(<a href="https://lwn.net/Articles/1116771/" target="_blank" rel="noopener">LWN</a>, <a href="https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/" target="_blank" rel="noopener">Hacker News 300+</a>)</small></li></ul>
+<h2>🛡️ Cyber</h2>
+<ul><li><strong>Citrix : des données clients volées dans son service cloud de gestion d&#x27;appareils</strong> : Lundi 28 décembre 2026, Citrix a révélé qu&#x27;un pirate avait pénétré Citrix Endpoint Management, un service cloud qui permet aux entreprises de gérer leurs téléphones et ordinateurs, et copié les données de certains clients le jeudi 24 décembre. Citrix demande pourtant à tous les clients de changer les identifiants stockés dans le service : mots de passe de comptes Active Directory (l&#x27;annuaire de Windows), mots de passe Wi-Fi et VPN poussés aux appareils, jetons et certificats Apple. Les données volées peuvent inclure noms, adresses e-mail, numéros de mobile et historique de localisation.<br>La porte d&#x27;entrée est une faille connue, CVE-2026-90436, dans Apache Axis 1.4, une bibliothèque de services web SOAP en fin de vie, qui ne recevra plus de correctif. Elle charge une classe demandée par la requête avant les contrôles d&#x27;authentification, ce qui permet d&#x27;exécuter du code à distance. Le pirate a pris le contrôle d&#x27;un serveur cloud, puis atteint les identifiants du service, les bases clients et les sauvegardes. La faille figurait depuis novembre dans le catalogue des failles exploitées de la CISA, l&#x27;agence américaine de cybersécurité. <small>(<a href="https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html" target="_blank" rel="noopener">The Hacker News</a>)</small></li><li><strong>Ansible Galaxy piraté : du code destiné à voler des jetons GitHub</strong> : Le 7 décembre 2026, des pirates ont publié sur Ansible Galaxy, le registre public où les équipes téléchargent des collections d&#x27;automatisation Ansible, des collections conçues pour s&#x27;exécuter sur les serveurs du site et voler des identifiants. La société Lava Security a découvert l&#x27;intrusion le samedi 27 décembre et l&#x27;a signalée à Red Hat, qui édite Ansible. Le site est hors ligne depuis, et ses identifiants ont été changés. Rien ne prouve pour l&#x27;instant qu&#x27;un jeton GitHub ait été volé ou utilisé.<br>Galaxy analyse chaque envoi avec ansible-doc, un outil qui importe les fichiers Python de la collection, option activée par défaut. Les charges malveillantes récupéraient variables d&#x27;environnement, clés AWS et jetons Kubernetes, puis la dernière interrogeait la base de Galaxy pour lire les jetons OAuth GitHub des utilisateurs, et renvoyait ces données dans un message d&#x27;erreur que l&#x27;auteur de l&#x27;envoi pouvait lire. Par précaution, il faut révoquer l&#x27;accès « Ansible Galaxy » dans GitHub, changer ses jetons de publication et comparer les collections installées depuis le 7 décembre avec leurs tags git. <small>(<a href="https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html" target="_blank" rel="noopener">The Hacker News</a>, <a href="https://lava.security/blog/ansible-galaxy-compromise" target="_blank" rel="noopener">Hacker News 300+</a>)</small></li><li><strong>PaperCut : des correctifs après des attaques enchaînant quatre failles</strong> : Dans la continuité de l&#x27;alerte du CERT-FR du 24 décembre, l&#x27;éditeur PaperCut, qui fournit des logiciels de gestion d&#x27;impression (NG et MF), publie les versions 26.0.8 et 25.0.15. Des attaquants ont enchaîné jusqu&#x27;à quatre failles pour exécuter du code à distance sur des serveurs accessibles depuis Internet. Sur les sept failles corrigées, deux sont critiques, avec une note de 9,2 selon l&#x27;échelle CVSS 4.0. PaperCut affirme que ces attaques sont assistées par IA, et que les chercheurs d&#x27;Anthropic ont repéré l&#x27;activité et reproduit des exploits en laboratoire.<br>Une des failles critiques permet, sur MF, de déposer un fichier dans un emplacement sensible qui est ensuite désérialisé, c&#x27;est-à-dire lu comme du code, sans authentification. L&#x27;autre permet à un utilisateur dont le nom se normalise en celui d&#x27;un administrateur d&#x27;obtenir ses droits. Installer la mise à jour ne suffit pas en cas d&#x27;intrusion : il faut chercher des comptes inconnus, des fichiers .jar inattendus et des connexions sortantes vers des adresses inconnues. Les versions 24.x n&#x27;ont pas de correctif et doivent passer en 26.0.8. <small>(<a href="https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html" target="_blank" rel="noopener">The Hacker News</a>, <a href="https://www.lemondeinformatique.fr/cybersecurite-conformite/papercut-ng-et-mf-des-attaques-assistees-par-ia-exploitent-plusieurs-failles" target="_blank" rel="noopener">Le Monde Informatique</a>, <a href="https://www.securityweek.com/papercut-ng-mf-zero-days-exploited-in-ai-assisted-attacks/" target="_blank" rel="noopener">SecurityWeek</a>)</small></li><li><strong>HaloPSA : la faille Halo2Shell exploitée sur les serveurs auto-hébergés</strong> : HaloPSA, une plateforme de gestion utilisée par les prestataires informatiques (MSP), est visée par une faille critique sans CVE. Le chercheur Sean Bales a publié dimanche 27 décembre 2026, vers 20 h 35 UTC, une chaîne d&#x27;exploitation baptisée Halo2Shell. L&#x27;éditeur Halo a coupé son service hébergé pour protéger ses clients, puis confirme lundi 28 décembre que des serveurs auto-hébergés non corrigés sont attaqués. Les données menacées incluent mots de passe, clés API et identifiants d&#x27;outils comme Microsoft 365.<br>Le point d&#x27;entrée est une recherche SQL mal sécurisée dans l&#x27;API de création de tickets, accessible sans connexion. Elle permet de créer une application API avec droits d&#x27;administrateur, de réinitialiser le mot de passe admin, puis d&#x27;écrire des fichiers et de lancer des programmes via wkhtmltoimage, un outil qui convertit du HTML en image, avec des droits pouvant aller jusqu&#x27;au niveau SYSTEM, le plus élevé de Windows. Halo recommande aux clients auto-hébergés de mettre leur serveur hors ligne et d&#x27;installer le correctif. Les instances hébergées ont été corrigées et aucune compromission n&#x27;y a été constatée. <small>(<a href="https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/" target="_blank" rel="noopener">BleepingComputer</a>, <a href="https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html" target="_blank" rel="noopener">The Hacker News</a>)</small></li><li><strong>Mistral AI : des bacs à sable Vibe accédés début novembre</strong> : Mistral AI, entreprise française d&#x27;intelligence artificielle, a averti certains clients que des pirates ont accédé à des environnements de son assistant Vibe, connu auparavant sous le nom de Le Chat. Les accès concernent les sandbox, des espaces temporaires isolés où tournent les tâches de développement (Vibe Code) et bureautiques (Vibe Work), créées les 3 et 4 novembre 2026 et actives pendant l&#x27;attaque. Les premiers e-mails sont partis le 24 décembre, et Mistral n&#x27;a pas attribué l&#x27;attaque.<br>Selon l&#x27;entreprise, une sandbox pouvait contenir du code GitHub, des fichiers envoyés, l&#x27;historique des conversations et des secrets comme des clés API. Mistral dit ne pas savoir ce qui a été copié, assure avoir révoqué les identifiants volés et mis hors service les environnements touchés. Le délai entre l&#x27;intrusion et l&#x27;information des clients a été long, et c&#x27;est la deuxième fuite déclarée par Mistral cette année. Les clients concernés doivent renouveler leurs secrets et vérifier leurs dépôts et leur activité. <small>(<a href="https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/" target="_blank" rel="noopener">BleepingComputer</a>, <a href="https://www.it-connect.fr/cyberattaque-mistral-ai-vibe/" target="_blank" rel="noopener">IT-Connect</a>, <a href="https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html" target="_blank" rel="noopener">The Hacker News</a>, <a href="https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/" target="_blank" rel="noopener">SecurityWeek</a>)</small></li></ul>
+<h2>🎯 Focus RaaS</h2>
+<h3>Wasp, un nouveau groupe de rançonneurs qui menace déjà 17 organisations</h3><p>Un nouveau groupe de rançonneurs, Wasp (« guêpe » en anglais), est apparu sur le dark web, la partie du web accessible seulement avec des outils spécialisés, le 24 décembre 2026. En quelques jours, il affiche 17 victimes présumées, dont les villes de Lausanne (Suisse) et de Waterloo (Canada) ainsi que la société XEFI. Les pirates disent avoir volé des bases de données et des documents, mais ces revendications ne sont pas confirmées. Ils menacent de publier les données dès les premiers jours de janvier 2027. Selon ZATAZ, média français d&#x27;enquête sur la cybercriminalité, le code du site de revendication reprend celui d&#x27;un ancien groupe désormais disparu. Wasp demande aussi à ses victimes de ne pas contacter la police ni le FBI, la police fédérale américaine.</p><p><small><a href="https://www.zataz.com/wasp-un-nouveau-groupe-de-ranconneurs-entre-en-scene/" target="_blank" rel="noopener">Zataz</a></small></p>
+<h2>🧠 Le concept du jour</h2>
+<h3>Inodes et liens symboliques</h3>
+<p>Sur un système Linux, chaque fichier est décrit par un inode, une fiche stockée sur le disque. Elle contient les métadonnées : propriétaire, droits, taille, dates et l&#x27;adresse des blocs de données. Ce qu&#x27;elle ne contient pas, c&#x27;est le nom du fichier. Ce nom vit dans un répertoire, qui n&#x27;est qu&#x27;une table associant un nom à un numéro d&#x27;inode. Pour le voir, lancez ls -i : le numéro s&#x27;affiche à côté du nom. Un lien dur est une deuxième entrée de répertoire pointant vers le même inode ; le compteur de liens de la fiche passe alors à deux, et le fichier n&#x27;est réellement effacé que lorsque ce compteur retombe à zéro.</p>
+<p>Le lien symbolique, lui, est un fichier à part entière, avec son propre inode, dont le contenu est un chemin. Par exemple, ln -s /etc/nginx/sites-available/monsite /etc/nginx/sites-enabled/monsite crée un raccourci, et ls -l affiche une flèche vers la cible. Contrairement au lien dur, il peut traverser les partitions et viser un répertoire, mais il casse si la cible disparaît. Les inodes ont aussi leur limite propre : df -i indique le nombre d&#x27;inodes utilisés. Un disque peut être plein en inodes alors que df -h montre de la place libre, et la création de fichiers échoue quand même avec « No space left on device ».</p>
+<!--/corps-->
+<script>
+(function () {
+  var barre = document.getElementById("audio");
+  var synth = window.speechSynthesis;
+  if (!synth || !window.SpeechSynthesisUtterance) {
+    barre.textContent = "Lecture audio non disponible sur ce navigateur";
+    return;
+  }
+  var bLire = document.getElementById("audio-lire");
+  var bStop = document.getElementById("audio-stop");
+  var vitesse = document.getElementById("audio-vitesse");
+  var msg = document.getElementById("audio-msg");
+  var echecs = 0;
+  var ICO = {
+    lire: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>'
+  };
+  function libelle(icone, texte) { bLire.innerHTML = ICO[icone] + "<span>" + texte + "</span>"; }
+  var morceaux = [], i = 0, etat = "stop", courant = null, voix = null, verrou = null;
+
+  // on enlève les émojis et les points médians, la voix les lirait mal
+  function net(t) {
+    return t.replace(/\p{Extended_Pictographic}|\uFE0F/gu, "").replace(/\s*·\s*/g, ", ").replace(/\s+/g, " ").trim();
+  }
+
+  // texte d'un élément sans les <small> (sources, avertissements)
+  function texte(el) {
+    var c = el.cloneNode(true);
+    c.querySelectorAll("small").forEach(function (x) { x.remove(); });
+    c.querySelectorAll("br").forEach(function (b) { b.replaceWith(" "); });
+    return net(c.textContent);
+  }
+
+  // morceaux courts, chrome coupe les longues phrases
+  function decouper(t) {
+    var res = [];
+    t.replace(/([.!?])\s+/g, "$1|").split("|").forEach(function (ph) {
+      while (ph.length > 200) {
+        var k = ph.lastIndexOf(", ", 199) + 1;
+        if (k < 80) {
+          // coupe sur un espace, jamais au milieu d'un nombre comme 1 000
+          k = 200;
+          while (k > 50 && !(ph[k] === " " && !(/\d/.test(ph[k - 1]) && /\d/.test(ph[k + 1])))) k--;
+          if (k <= 50) k = 200;
+        }
+        res.push(ph.slice(0, k));
+        ph = ph.slice(k).trim();
+      }
+      if (ph) res.push(ph);
+    });
+    return res;
+  }
+
+  function ajouter(titre, corps) {
+    if (!/[.!?]$/.test(titre)) titre += ".";
+    morceaux.push(titre);
+    decouper(corps).forEach(function (m) { morceaux.push(m); });
+  }
+
+  // titre + contenu de chaque article, dans l'ordre de la page
+  function collecter() {
+    morceaux = [];
+    document.querySelectorAll("li, h3").forEach(function (el) {
+      if (el.tagName === "LI") {
+        var fort = el.querySelector("strong");
+        if (!fort) return;
+        var titre = net(fort.textContent);
+        var c = el.cloneNode(true);
+        c.querySelector("strong").remove();
+        ajouter(titre, texte(c).replace(/^[:\s]+/, ""));
+      } else {
+        var corps = [], s = el.nextElementSibling;
+        while (s && s.tagName === "P") {
+          corps.push(texte(s));
+          s = s.nextElementSibling;
+        }
+        ajouter(net(el.textContent), corps.join(" ").trim());
+      }
+    });
+  }
+
+  function choisirVoix() {
+    var vs = synth.getVoices().filter(function (v) { return /^fr/i.test(v.lang); });
+    voix = vs.filter(function (v) { return /^fr[-_]FR/i.test(v.lang); })[0] || vs[0] || null;
+  }
+  choisirVoix();
+  synth.addEventListener("voiceschanged", choisirVoix);
+
+  function dire() {
+    if (etat !== "lecture") return;
+    if (i >= morceaux.length) { arreter(); return; }
+    var u = new SpeechSynthesisUtterance(morceaux[i]);
+    u.lang = "fr-FR";
+    if (voix) u.voice = voix;
+    u.rate = parseFloat(vitesse.value);
+    u.onstart = function () { echecs = 0; msg.textContent = ""; };
+    u.onend = function () { if (u === courant) { i++; dire(); } };
+    u.onerror = function (e) {
+      if (u !== courant || e.error === "canceled" || e.error === "interrupted") return;
+      // trois échecs de suite = pas de voix utilisable, on arrête au lieu de défiler en silence
+      echecs++;
+      if (echecs >= 3) {
+        arreter();
+        msg.textContent = "Aucune voix disponible sur ce navigateur";
+        return;
+      }
+      i++; dire();
+    };
+    courant = u;
+    synth.speak(u);
+  }
+
+  // empêche l'écran du téléphone de se verrouiller, sinon la lecture s'arrête
+  function garderEveille() {
+    if (!navigator.wakeLock || verrou) return;
+    navigator.wakeLock.request("screen").then(function (w) {
+      verrou = w;
+      w.addEventListener("release", function () { verrou = null; });
+    }).catch(function () {});
+  }
+  function lacher() {
+    if (verrou) { verrou.release().catch(function () {}); verrou = null; }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && etat === "lecture") garderEveille();
+  });
+
+  function arreter() {
+    echecs = 0;
+    etat = "stop"; i = 0; courant = null;
+    synth.cancel();
+    lacher();
+    libelle("lire", "Lire");
+  }
+
+  bLire.onclick = function () {
+    if (etat === "lecture") {
+      // pause = on coupe, la reprise recommence au morceau en cours
+      etat = "pause"; courant = null;
+      synth.cancel();
+      lacher();
+      libelle("lire", "Reprendre");
+    } else {
+      if (etat === "stop") { collecter(); i = 0; msg.textContent = ""; }
+      etat = "lecture";
+      libelle("pause", "Pause");
+      garderEveille();
+      synth.cancel();
+      dire();
+    }
+  };
+  bStop.onclick = arreter;
+  vitesse.onchange = function () {
+    if (etat === "lecture") { courant = null; synth.cancel(); dire(); }
+  };
+  window.addEventListener("pagehide", function () { synth.cancel(); });
+})();
+</script>
+</body></html>
