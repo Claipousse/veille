@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{max-width:720px;margin:2em auto;padding:0 1em;font:17px/1.6 system-ui,sans-serif;color:#222;background:#fafafa}
+h1{font-size:1.6em}h2{margin-top:2em;border-bottom:1px solid #ccc}a{color:#0b5cad}small{color:#666}
+.info{margin-bottom:0}.info+h2{margin-top:.5em}
+@media(prefers-color-scheme:dark){body{background:#1b1b1b;color:#ddd}a{color:#7ab4f5}small{color:#999}}
+#audio{--fg:#222;--bg:#fafafa;--ligne:#bbb;position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:.5em;align-items:center;margin:0;padding:.6em 0;background:var(--bg)}
+#audio button,#audio select{display:inline-flex;align-items:center;gap:.45em;font:inherit;font-size:.9em;line-height:1;color:var(--fg);background:transparent;border:1px solid var(--ligne);border-radius:999px;padding:.6em 1.1em;cursor:pointer;transition:background .15s,color .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+#audio select{appearance:none;-webkit-appearance:none;padding-right:1.1em;text-align:center}
+#audio button:hover,#audio select:hover{border-color:var(--fg)}
+#audio button:active{background:var(--fg);color:var(--bg)}
+#audio button:focus-visible,#audio select:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+#audio-lire{min-width:7.5em;justify-content:center}
+@media(prefers-color-scheme:dark){#audio{--fg:#ddd;--bg:#1b1b1b;--ligne:#555}}
+</style>
+<title>Journal du vendredi 1 janvier 2027</title>
+<link rel="alternate" type="application/atom+xml" href="../../feed.xml"></head><body>
+<p><small><a href="../decembre-2026/2026-12-31.html">← journal précédent</a></small></p>
+<h1>Journal du vendredi 1 janvier 2027</h1>
+<p id="audio"><button id="audio-lire" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span>Lire</span></button><button id="audio-stop" type="button"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="1" fill="currentColor"/></svg><span>Stop</span></button><select id="audio-vitesse" aria-label="Vitesse de lecture"><option value="1">1x</option><option value="1.25">1,25x</option><option value="1.5">1,5x</option><option value="1.75">1,75x</option></select><small id="audio-msg" role="status"></small></p>
+<!--corps-->
+<p class="info"><em>142 articles collectés, 142 triés par Haiku, 12 retenus (les plus pertinents et intéressants), environ 10 min de lecture<br>Pour accéder aux anciens journaux ou au flux RSS, vous pouvez trouver ça sur <a href="https://github.com/Claipousse/veille" target="_blank" rel="noopener">github</a> :)</em></p>
+<h2>💻 Tech</h2>
+<ul><li><strong>Grok 5 en bêta : SpaceX Super Intelligence revendique la tête sur les tests d&#x27;ingénierie</strong> : Le 31 décembre, SpaceX Super Intelligence (SpaceXSI), l&#x27;ex-xAI d&#x27;Elon Musk désormais rattachée à SpaceX, a lancé Grok 5 en bêta, un modèle d&#x27;IA pour le code et le travail d&#x27;ingénierie, ouvert à un nombre limité d&#x27;utilisateurs. Sur l&#x27;index d&#x27;Artificial Analysis, un classement indépendant qui compare les modèles, il obtient 60, contre 61 pour GPT-6.3 Astra d&#x27;OpenAI et 65 pour Claude Opus 5.6 d&#x27;Anthropic. Sur les tests d&#x27;ingénierie de SpaceX et Tesla, il dépasse les modèles publics, mais ces tests sont conçus par les entreprises de Musk.<br>Le modèle compte 1 800 milliards de paramètres, les réglages appris pendant l&#x27;entraînement, contre 2 100 milliards pour Grok 4.7. Il a été entraîné sur 220 000 GPU Nvidia pendant 11 jours. La comparaison de coût mise en avant, 4,27 dollars contre 15,62 dollars par tâche sur CodeBench, porte sur des niveaux d&#x27;effort différents. Pendant la bêta, le tarif de l&#x27;API est réduit de 50 %. <small>(<a href="https://spacexsi.com/news/grok-5" target="_blank" rel="noopener">Hacker News 300+</a>, <a href="https://www.it-connect.fr/grok-5-beta-ia-elon-musk/" target="_blank" rel="noopener">IT-Connect</a>)</small></li><li><strong>Heure système : Windows s&#x27;appuie sur trop peu de serveurs de temps, selon une étude européenne</strong> : Des chercheurs européens ont examiné comment Microsoft, Apple, Google, Ubuntu, AWS, Cloudflare et Meta fournissent l&#x27;heure via NTP, le protocole qui synchronise les horloges. Microsoft est le plus critiqué : plus de la moitié des requêtes ne renvoyaient qu&#x27;une seule adresse, time.windows.com. Trois de ses serveurs européens ont dérivé jusqu&#x27;à 50 millisecondes pendant plusieurs heures, sans que Windows puisse le détecter, alors que les autres restaient dans environ 21 millisecondes.<br>Avec une seule source, une machine ne peut pas recouper l&#x27;heure reçue, alors que l&#x27;IETF, l&#x27;organisme des normes d&#x27;Internet, recommande au moins quatre sources. Microsoft utilise aussi la version 3 de NTP, et seuls Cloudflare et Ubuntu authentifient leurs paquets avec NTS. Le trading algorithmique, qui exige 100 microsecondes, passe plutôt par des récepteurs GPS et le protocole PTP, que Windows gère sans passer par ces serveurs. <small>(<a href="https://www.theregister.com/offbeat/2026/12/31/microsoft-windows-woefully-behind-the-times-at-keeping-time/5313847" target="_blank" rel="noopener">The Register</a>)</small></li><li><strong>Airbus transfère 70 applications sensibles d&#x27;AWS vers le cloud européen Scaleway</strong> : Airbus, l&#x27;avionneur, a commencé à préparer la migration de 70 applications traitant des données sensibles d&#x27;AWS vers Scaleway, un fournisseur cloud européen choisi en juillet. La première étape est une « landing zone », l&#x27;environnement de base qui accueillera les charges, prêt au début de 2027 ⚠️*, avant une fin de migration prévue fin 2028. Airbus ne quitte pas AWS : environ 600 autres applications y restent, et le partenariat est en cours d&#x27;extension.<br>Airbus estime que la plupart de ses applications n&#x27;ont pas besoin de souveraineté, c&#x27;est-à-dire d&#x27;un hébergement à l&#x27;abri des lois étrangères. Le contexte matériel reste tendu : le prix de la mémoire a été quadruplé et les délais de livraison des serveurs se sont allongés. Les devis des fabricants, raccourcis à 15 jours pendant la hausse, sont revenus à 30 jours. <small>(<a href="https://www.theregister.com/paas-and-iaas/2026/12/31/airbus-wings-it-to-french-cloud-but-leaves-plenty-of-baggage-at-aws/5316442" target="_blank" rel="noopener">The Register</a>)</small><br><small>⚠️* « 2027 » introuvable tel quel dans la source</small></li><li><strong>Linux Mint 27, Deepin 27 et EndeavourOS Triton : une fin d&#x27;année très chargée côté distributions</strong> : Linux Mint 27, surnommée « Adrien », est sortie une semaine avant Noël. La distribution chinoise Deepin 27 la suit avec un bureau proche de macOS, une session Wayland (le successeur moderne de X11) et un assistant IA. EndeavourOS Triton, basée sur Arch, abandonne X11 pour Wayland, intègre le bureau COSMIC et remplace i3 par Sway. Kali Linux 26.4, la distribution dédiée aux tests d&#x27;intrusion, passe de Xfce à GNOME.<br>Zorin OS 18.2 ajoute WINE 11, la couche qui fait tourner des applications Windows sous Linux, et une base de plus de 430 applications Windows avec leurs alternatives, plus grande de 80 %. Son navigateur par défaut devient Brave Origin, une version allégée de Brave, payante sous Windows et macOS, les mises à jour depuis la 18.1 gardant l&#x27;ancienne version. Côté petits projets, LinuxConsole 2026 revient après 2019, et Salix 2026.12 après plus de quatre ans. <small>(<a href="https://www.theregister.com/os-platforms/2027/01/01/linux-mint-and-deepin-both-turn-27-amid-distro-release-flurry/5318731" target="_blank" rel="noopener">The Register</a>)</small></li><li><strong>Ruby 4.1 réduit sa consommation de mémoire vive, au moment où la RAM devient chère</strong> : Ruby 4.1.0, la version du langage qui fait tourner Ruby on Rails, s&#x27;attaque à la RAM (mémoire vive), dont le prix a flambé avec le boom de l&#x27;IA. Dans les tests sur railsbench, son empreinte mémoire baisse de 16 % par rapport à Ruby 4.0. Les objets sont désormais rangés dans 12 tailles d&#x27;emplacements, de 32 à 1 024 octets, contre cinq auparavant, et les petits dictionnaires (hashes) ne prennent plus systématiquement 160 octets.<br>Le compilateur ZJIT, qui traduit le code en instructions machine pendant l&#x27;exécution, devient prêt pour la production aux côtés de YJIT. Il est plus rapide sur 30 des 49 tests, mais 3 % plus lent en moyenne sur 16 tests proches d&#x27;applications réelles, d&#x27;où le conseil de tester les deux. Côté parallélisme, chaque Ractor (un travailleur isolé) dispose de son propre ramasse-miettes, qui nettoie la mémoire inutilisée sans arrêter les autres. Ruby 4.1 prend aussi en charge la cryptographie post-quantique avec OpenSSL 3.5 ou plus récent. <small>(<a href="https://www.theregister.com/devops/2026/12/31/ruby-410-addresses-the-rampocalypse/5318658" target="_blank" rel="noopener">The Register</a>)</small></li><li><strong>River-1-Base : un modèle ouvert de 2,66 T paramètres entraîné à moindre coût</strong> : La jeune société River AI publie les poids complets de River-1-Base, un modèle ouvert de 2,66 T paramètres (les réglages internes du modèle). Il utilise une architecture en mélange d&#x27;experts : chaque token n&#x27;active que 16 des 1 536 sous-réseaux spécialisés, soit 52,8 milliards de paramètres actifs, un ratio de 50,4 fois, le plus élevé parmi les modèles publics.<br>L&#x27;entraînement a tourné sur 2 304 GPU Nvidia GB300, avec 57 % de MFU (la part de la puissance de calcul réellement utilisée) et un goodput de 97,7 % sur 24 heures (la part du temps réellement utile). Il a consommé environ 1,38 million d&#x27;heures GPU, pour un coût estimé à environ 7,5 millions de dollars. Le projet a duré environ 60 jours et quatre personnes. Les poids sont sous licence permissive, à condition que les dérivés gardent « River » dans leur nom. <small>(<a href="https://river.ai/river-1-base" target="_blank" rel="noopener">Hacker News 300+</a>)</small></li><li><strong>Gemini pourrait répondre hors ligne grâce à Gemma 4 sur Android</strong> : Dans le code de l&#x27;application Gemini pour Android, des journalistes d&#x27;Android Authority, site spécialisé dans l&#x27;actualité Android, ont trouvé une option « Chat offline ». Elle invite à télécharger Gemma 4, le modèle d&#x27;IA léger de Google conçu pour tourner sur le téléphone, afin de continuer à discuter sans connexion. Le téléchargement et les réponses hors ligne n&#x27;ont pas pu être testés, et aucune date de déploiement n&#x27;est connue. La taille de 2,6 Go figure en dur dans le code.<br>Le cas d&#x27;usage visé : un technicien consulte Gemini avant de partir sur un site isolé, puis poursuit avec Gemma 4 sur place. Pour un responsable de la sécurité des systèmes d&#x27;information, la question clé reste le devenir des données : une application peut synchroniser un historique avec des serveurs distants sans nouvelle requête de l&#x27;utilisateur, et le message affiché évoque une synchronisation au changement de modèle, sans précision. Les besoins matériels des téléphones restent inconnus. <small>(<a href="https://www.lemondeinformatique.fr/donnees-ia/sur-android-gemini-pourrait-poursuivre-les-conversations-hors-ligne-avec-gemma-4" target="_blank" rel="noopener">Le Monde Informatique</a>)</small></li></ul>
+<h2>🛡️ Cyber</h2>
+<ul><li><strong>Cyberattaques : la DGFiP coupe ses services et un même pirate viserait plusieurs sites d&#x27;État</strong> : Le jeudi 31 décembre, la DGFiP, la direction qui gère les impôts, a suspendu par précaution ses services exposés sur Internet, dont impots.gouv.fr et PayFiP, jusqu&#x27;au 5 janvier. Le ministre de l&#x27;Intérieur, Laurent Nuñez, a aussi suspendu les démarches de permis de conduire après une intrusion dans France Titres, l&#x27;agence qui délivre passeports et permis. Le Premier ministre Sébastien Lecornu parle d&#x27;une vague d&#x27;une ampleur sans précédent. Les procureurs soupçonnent le même pirate, « OxRuby », derrière quatre attaques visant notamment l&#x27;Assemblée nationale.<br>Le site d&#x27;information de Parcoursup, la plateforme d&#x27;admission dans l&#x27;enseignement supérieur, a été piraté : 2 millions d&#x27;enregistrements publiés, sans dossiers de candidats selon le ministère. Le pirate affirme aussi détenir les données de 4,7 millions de demandeurs de France Titres, ce que le ministre conteste, affirmant qu&#x27;aucune donnée n&#x27;a été exfiltrée. <small>(<a href="https://therecord.media/france-cyberattacks-website-offline" target="_blank" rel="noopener">The Record</a>, <a href="https://databreaches.net/2026/12/31/france-prosecutors-say-suspect-same-hacker-behind-holiday-cyberattacks/" target="_blank" rel="noopener">DataBreaches.net</a>, <a href="https://next.ink/276382/impots-payfip-ensap-la-dgfip-coupe-plusieurs-services-en-ligne/" target="_blank" rel="noopener">Next</a>, <a href="https://www.it-connect.fr/parcoursup-piratage-site-information-decembre-2026/" target="_blank" rel="noopener">IT-Connect</a>)</small></li><li><strong>d0wnp0ur : un kit d&#x27;attaque actif contre Safari sur iOS 27</strong> : Le dimanche 27 décembre, un chercheur a publié le code d&#x27;exploitation d&#x27;une faille de Safari, le navigateur d&#x27;Apple, sur iOS 27. Environ 14 heures plus tard, des attaquants l&#x27;utilisaient sur des sites réels. Le kit, baptisé d0wnp0ur, est chargé depuis un serveur de l&#x27;attaquant par un script caché dans des sites de streaming en turc et un site pour adultes en arabe. Ce script vérifie la version d&#x27;iOS avant de choisir le code à lancer, et la société iVerify, spécialisée dans la sécurité mobile, l&#x27;a vu modifié au moins 449 fois.<br>La faille, CVE-2026-132519 (l&#x27;identifiant public de la vulnérabilité), a été corrigée dans iOS 27.3, mais un correctif ne protège que les appareils mis à jour. En novembre, environ un iPhone sur trois tournait sur les versions visées, soit des centaines de millions d&#x27;appareils. Les attaquants semblent viser les cookies, ces jetons qui maintiennent une session ouverte, et le rythme des modifications suggère une aide de l&#x27;IA. <small>(<a href="https://cyberscoop.com/d0wnp0ur-ios-27-safari-exploit-kit-active-attacks-iverify/" target="_blank" rel="noopener">CyberScoop</a>)</small></li><li><strong>Vail Resorts : 8,9 millions d&#x27;adresses e-mail de clients exposées</strong> : Le groupe d&#x27;extorsion Inception a publié les données volées à Vail Resorts, exploitant de stations de ski. Selon HIBP (Have I Been Pwned, un service qui recense les fuites de données), 8,9 millions d&#x27;adresses e-mail uniques sont concernées, avec noms, dates de naissance, achats de forfaits Epic Pass et fragments de cartes bancaires. Les fiches employés contiennent postes et salaires. Le groupe revendiquait 270 Go de données, dont près de 1 800 e-mails de réinitialisation de mot de passe.<br>La campagne a commencé fin novembre, avec des pages de phishing imitant McDonald&#x27;s, Nintendo, Reddit et Anthropic pour voler des identifiants d&#x27;authentification unique (SSO, un compte donnant accès à plusieurs services). Vail Resorts indique qu&#x27;un intrus a accédé à une partie limitée de son réseau, sans toucher aux systèmes critiques. La société a été ajoutée au site de fuite début décembre, et 22 % des adresses n&#x27;apparaissaient dans aucune fuite connue. <small>(<a href="https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/" target="_blank" rel="noopener">BleepingComputer</a>)</small></li><li><strong>La Virginie déclare l&#x27;état d&#x27;urgence face aux cyberattaques pilotées par IA</strong> : La gouverneure de Virginie, Abigail Spanberger, a déclaré l&#x27;état d&#x27;urgence le jeudi 31 décembre, face aux attaques contre les services de cet État américain, attribuées à l&#x27;IA. La mesure débloque jusqu&#x27;à 12 millions de dollars, mobilise la Garde nationale, permet d&#x27;acheter des services sans procédure classique et oblige les agences à signaler tout incident. Elle dure 45 jours. Les services sociaux ont été touchés les 24 et 25 décembre, et au moins le cinquième État américain à prendre une telle mesure en décembre.<br>Les outils en cause, ARTEX et Cairn, sont des cadres de test d&#x27;intrusion pilotés par des agents IA, qui enchaînent reconnaissance, recherche de failles, exploitation et vol de données avec peu d&#x27;intervention humaine. Le FBI a constaté que certaines intrusions passaient de la cible initiale à un accès privilégié en moins de trois heures. Cloudflare, un fournisseur d&#x27;infrastructure web, signale une hausse de 3 000 % de ses appels en réponse à incident depuis le premier décembre. <small>(<a href="https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/" target="_blank" rel="noopener">BleepingComputer</a>)</small></li><li><strong>GitHub Actions ralenti : une faille corrigée en urgence dans le plan de contrôle</strong> : Dans la nuit du 29 au 30 décembre, GitHub a découvert une faille pouvant permettre à un attaquant de compromettre certains workflows de GitHub Actions, la plateforme qui compile, teste et déploie du code. Le correctif a été déployé en urgence, au prix de perturbations : les runners, machines qui exécutent les tâches, ont été bridés, et les jobs sont restés en file d&#x27;attente entre 21 h 05 et 1 h 19, heure de Paris. La faille se situait dans le plan de contrôle, la partie gérée par GitHub.<br>Selon le directeur technique Vladimir Fedorov, aucun client n&#x27;a besoin de renouveler ses secrets, y compris ceux qui utilisent leurs propres runners. Une activité liée à la faille a été repérée, les comptes concernés ont été désactivés, et un client a été prévenu individuellement. GitHub promet un rapport détaillé, sans échéance précise. <small>(<a href="https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html" target="_blank" rel="noopener">The Hacker News</a>, <a href="https://www.it-connect.fr/github-actions-faille-corrigee-perturbations/" target="_blank" rel="noopener">IT-Connect</a>)</small></li></ul>
+<h2>🎯 Focus RaaS</h2>
+<p>Rien de neuf aujourd'hui.</p>
+<h2>🧠 Le concept du jour</h2>
+<h3>BGP, le protocole qui fait circuler l&#x27;Internet entre opérateurs</h3>
+<p>BGP, pour Border Gateway Protocol (protocole de passerelle frontière), indique aux grands réseaux d&#x27;Internet quel chemin suivre pour atteindre une adresse. Internet est découpé en systèmes autonomes (AS) : un opérateur, un hébergeur ou une grande entreprise contrôle un ensemble de réseaux, identifié par un numéro d&#x27;AS. Chaque AS annonce à ses voisins les blocs d&#x27;adresses IP qu&#x27;il sait joindre, par exemple le réseau 192.0.2.0/24. Les voisins répercutent ces annonces, et chaque routeur retient en général le chemin le plus court en nombre de réseaux traversés, sauf si une politique commerciale l&#x27;emporte. Les routeurs se parlent sur le port TCP 179, à travers une session TCP classique.</p>
+<p>Exemple concret : votre hébergeur annonce votre bloc d&#x27;adresses, et dès que le trafic arrive sur son réseau, il est livré à vos serveurs. Le revers est que BGP fait confiance par défaut : si un opérateur annonce à tort des adresses qui ne lui appartiennent pas, le trafic peut être détourné vers lui, c&#x27;est le détournement de route (hijack), un phénomène déjà observé. Pour limiter ce risque, les opérateurs filtrent les annonces et utilisent RPKI (Resource Public Key Infrastructure), un système qui signe cryptographiquement quel opérateur peut annoncer quel bloc. Pour voir le chemin suivi par vos paquets, la commande traceroute liste les réseaux traversés.</p>
+<!--/corps-->
+<script>
+(function () {
+  var barre = document.getElementById("audio");
+  var synth = window.speechSynthesis;
+  if (!synth || !window.SpeechSynthesisUtterance) {
+    barre.textContent = "Lecture audio non disponible sur ce navigateur";
+    return;
+  }
+  var bLire = document.getElementById("audio-lire");
+  var bStop = document.getElementById("audio-stop");
+  var vitesse = document.getElementById("audio-vitesse");
+  var msg = document.getElementById("audio-msg");
+  var echecs = 0;
+  var ICO = {
+    lire: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>'
+  };
+  function libelle(icone, texte) { bLire.innerHTML = ICO[icone] + "<span>" + texte + "</span>"; }
+  var morceaux = [], i = 0, etat = "stop", courant = null, voix = null, verrou = null;
+
+  // on enlève les émojis et les points médians, la voix les lirait mal
+  function net(t) {
+    return t.replace(/\p{Extended_Pictographic}|\uFE0F/gu, "").replace(/\s*·\s*/g, ", ").replace(/\s+/g, " ").trim();
+  }
+
+  // texte d'un élément sans les <small> (sources, avertissements)
+  function texte(el) {
+    var c = el.cloneNode(true);
+    c.querySelectorAll("small").forEach(function (x) { x.remove(); });
+    c.querySelectorAll("br").forEach(function (b) { b.replaceWith(" "); });
+    return net(c.textContent);
+  }
+
+  // morceaux courts, chrome coupe les longues phrases
+  function decouper(t) {
+    var res = [];
+    t.replace(/([.!?])\s+/g, "$1|").split("|").forEach(function (ph) {
+      while (ph.length > 200) {
+        var k = ph.lastIndexOf(", ", 199) + 1;
+        if (k < 80) {
+          // coupe sur un espace, jamais au milieu d'un nombre comme 1 000
+          k = 200;
+          while (k > 50 && !(ph[k] === " " && !(/\d/.test(ph[k - 1]) && /\d/.test(ph[k + 1])))) k--;
+          if (k <= 50) k = 200;
+        }
+        res.push(ph.slice(0, k));
+        ph = ph.slice(k).trim();
+      }
+      if (ph) res.push(ph);
+    });
+    return res;
+  }
+
+  function ajouter(titre, corps) {
+    if (!/[.!?]$/.test(titre)) titre += ".";
+    morceaux.push(titre);
+    decouper(corps).forEach(function (m) { morceaux.push(m); });
+  }
+
+  // titre + contenu de chaque article, dans l'ordre de la page
+  function collecter() {
+    morceaux = [];
+    document.querySelectorAll("li, h3").forEach(function (el) {
+      if (el.tagName === "LI") {
+        var fort = el.querySelector("strong");
+        if (!fort) return;
+        var titre = net(fort.textContent);
+        var c = el.cloneNode(true);
+        c.querySelector("strong").remove();
+        ajouter(titre, texte(c).replace(/^[:\s]+/, ""));
+      } else {
+        var corps = [], s = el.nextElementSibling;
+        while (s && s.tagName === "P") {
+          corps.push(texte(s));
+          s = s.nextElementSibling;
+        }
+        ajouter(net(el.textContent), corps.join(" ").trim());
+      }
+    });
+  }
+
+  function choisirVoix() {
+    var vs = synth.getVoices().filter(function (v) { return /^fr/i.test(v.lang); });
+    voix = vs.filter(function (v) { return /^fr[-_]FR/i.test(v.lang); })[0] || vs[0] || null;
+  }
+  choisirVoix();
+  synth.addEventListener("voiceschanged", choisirVoix);
+
+  function dire() {
+    if (etat !== "lecture") return;
+    if (i >= morceaux.length) { arreter(); return; }
+    var u = new SpeechSynthesisUtterance(morceaux[i]);
+    u.lang = "fr-FR";
+    if (voix) u.voice = voix;
+    u.rate = parseFloat(vitesse.value);
+    u.onstart = function () { echecs = 0; msg.textContent = ""; };
+    u.onend = function () { if (u === courant) { i++; dire(); } };
+    u.onerror = function (e) {
+      if (u !== courant || e.error === "canceled" || e.error === "interrupted") return;
+      // trois échecs de suite = pas de voix utilisable, on arrête au lieu de défiler en silence
+      echecs++;
+      if (echecs >= 3) {
+        arreter();
+        msg.textContent = "Aucune voix disponible sur ce navigateur";
+        return;
+      }
+      i++; dire();
+    };
+    courant = u;
+    synth.speak(u);
+  }
+
+  // empêche l'écran du téléphone de se verrouiller, sinon la lecture s'arrête
+  function garderEveille() {
+    if (!navigator.wakeLock || verrou) return;
+    navigator.wakeLock.request("screen").then(function (w) {
+      verrou = w;
+      w.addEventListener("release", function () { verrou = null; });
+    }).catch(function () {});
+  }
+  function lacher() {
+    if (verrou) { verrou.release().catch(function () {}); verrou = null; }
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible" && etat === "lecture") garderEveille();
+  });
+
+  function arreter() {
+    echecs = 0;
+    etat = "stop"; i = 0; courant = null;
+    synth.cancel();
+    lacher();
+    libelle("lire", "Lire");
+  }
+
+  bLire.onclick = function () {
+    if (etat === "lecture") {
+      // pause = on coupe, la reprise recommence au morceau en cours
+      etat = "pause"; courant = null;
+      synth.cancel();
+      lacher();
+      libelle("lire", "Reprendre");
+    } else {
+      if (etat === "stop") { collecter(); i = 0; msg.textContent = ""; }
+      etat = "lecture";
+      libelle("pause", "Pause");
+      garderEveille();
+      synth.cancel();
+      dire();
+    }
+  };
+  bStop.onclick = arreter;
+  vitesse.onchange = function () {
+    if (etat === "lecture") { courant = null; synth.cancel(); dire(); }
+  };
+  window.addEventListener("pagehide", function () { synth.cancel(); });
+})();
+</script>
+</body></html>
